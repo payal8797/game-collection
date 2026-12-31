@@ -89,7 +89,7 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
         />
       )}
 
-      {vsBot && (
+      {vsBot && !game.skipSetup?.includes('difficulty') && (
         <Choice
           label="How good is the bot?"
           value={difficulty}
@@ -98,7 +98,7 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
         />
       )}
 
-      {(vsBot || isOnline) && (
+      {(vsBot || isOnline) && !game.skipSetup?.includes('first') && (
         <Choice
           label="Who goes first?"
           value={first === 0 ? YOU : rival}

@@ -35,6 +35,8 @@ export interface Turn {
 
 /** Connects a game to a friend's device. */
 export interface Online {
+  /** Different for every round of every online game. */
+  id: string;
   /** Which player this device is. */
   seat: Player;
   turns: Turn[];
@@ -66,6 +68,8 @@ export interface GameDefinition {
   Cover: ComponentType;
   modes: Mode[];
   options?: SetupOption[];
+  /** Setup questions that make no sense for this game. */
+  skipSetup?: ('difficulty' | 'first')[];
   rules: { goal: string; steps: string[]; tips?: string[] };
   /** Loaded only when the game is opened. */
   Play: ComponentType<GameProps>;

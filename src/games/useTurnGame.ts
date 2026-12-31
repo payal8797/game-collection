@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Difficulty, Online, Player, Setup, Turn } from './types';
 import { useBotTurn } from './useBotTurn';
 
@@ -45,5 +45,18 @@ export const useTurnGame = <State>(engine: Engine<State>, setup: Setup, online?:
   const onOverChange = online?.onOverChange;
   useEffect(() => onOverChange?.(over), [onOverChange, over]);
 
-  return { state, turn, canPlay, play };
+  /** Which player this device belongs to, or null when two people share it. */
+  const seat = online ? online.seat : vsBot ? 0 : null;
+
+  return { state, turn, canPlay, play, seat, turnCount: turns.length };
+};
+
+/** Makes a move without asking the player, such as answering a shot. Pass null when there's nothing to do. */
+export const useAutoPlay = (move: number | null, turnCount: number, play: (move: number) => void) => {
+  const played = useRef(-1);
+  useEffect(() => {
+    if (move === null || played.current === turnCount) return;
+    played.current = turnCount;
+    play(move);
+  });
 };

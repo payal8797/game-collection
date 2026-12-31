@@ -1,0 +1,21 @@
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 1.5vw, 10px); width: min(540px, 100%); }
+.small {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: clamp(4px, 1.2vw, 8px);
+  border-radius: 10px; background: var(--felt-dark);
+}
+.small[data-open] { background: var(--yellow); }
+.small button {
+  aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 5px; background: #fff; cursor: default;
+  font-family: var(--display); font-size: clamp(1.1rem, 5.4vw, 1.9rem); line-height: 1;
+}
+.small button[aria-disabled='false'] { cursor: pointer; }
+.small button[aria-disabled='false']:hover { background: #dcefe7; }
+.small:not([data-open]) button { background: #cfe0d8; }
+.small button[data-mark='X'], .small[data-result='X'] .winner { color: #1f55e0; }
+.small button[data-mark='O'], .small[data-result='O'] .winner { color: #d42f27; }
+.small button[data-last] { box-shadow: inset 0 0 0 3px var(--ink); }
+.small[data-result] button { opacity: 0.3; }
+.winner {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 10px; pointer-events: none;
+  background: #ffffffb8; font-family: var(--display); font-size: clamp(5rem, 24vw, 9rem); line-height: 1;
+}

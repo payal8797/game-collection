@@ -1,0 +1,16 @@
+.table { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(420px, 100%); }
+.hand {
+  display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; padding: 22px 10px 16px;
+  border-radius: 14px; background: #fff; color: var(--ink); font-weight: 500; overflow-wrap: anywhere; text-align: center;
+}
+.hand > :first-child { height: 1.2em; font-size: 4.6rem; line-height: 1.2; font-family: var(--display); }
+.hand[data-winner] { background: var(--yellow); }
+.choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(420px, 100%); margin-top: 26px; }
+.choices button {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 4px; border: 3px solid transparent; border-radius: 12px;
+  background: var(--felt-dark); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.choices button span { font-size: 2.4rem; line-height: 1.2; }
+.choices button:not(:disabled):hover { border-color: #fff; }
+.choices button:disabled { opacity: 0.55; cursor: default; }
+.choices button[aria-pressed='true'] { border-color: var(--yellow); opacity: 1; }

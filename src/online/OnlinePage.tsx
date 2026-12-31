@@ -163,7 +163,7 @@ const Match = ({ game, code, room, seat, friend }: MatchProps) => {
         <Play
           key={room.round}
           setup={setup}
-          online={{ seat, turns, onOverChange, send: (turn) => send(sendTurn(code, room, turn)) }}
+          online={{ id: `${code}-${room.round}`, seat, turns, onOverChange, send: (turn) => send(sendTurn(code, room, turn)) }}
         />
       </Suspense>
       <div className={styles.footer}>
