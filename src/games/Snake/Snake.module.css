@@ -1,0 +1,8 @@
+.board {
+  width: min(500px, 100%); padding: 8px; border-radius: 14px; background: var(--ink); touch-action: none; user-select: none;
+}
+.board svg { display: block; border-radius: 6px; background: #cdebd9; }
+.snake { fill: none; stroke: #128052; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.eye { fill: #fff; }
+.food { fill: var(--red); }
+.board[data-lost] .snake { stroke: #6b7280; }

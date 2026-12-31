@@ -1,9 +1,10 @@
 import { Button } from '@mui/material';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import Stats from '../../components/Stats';
 import Status from '../../components/Status';
 import type { GameProps } from '../types';
 import { useBest } from '../useBest';
+import { formatTime, useStopwatch } from '../useStopwatch';
 import { flagCount, LEVELS, newField, open, toggleFlag, type Cell } from './logic';
 import styles from './Minesweeper.module.css';
 
@@ -18,29 +19,16 @@ const Minesweeper = ({ setup }: GameProps) => {
   const level = setup.options.level;
   const [field, setField] = useState(() => newField(LEVELS[level]));
   const [flagging, setFlagging] = useState(false);
-  const [startedAt, setStartedAt] = useState(0);
-  const [seconds, setSeconds] = useState(0);
   const [best, recordBest] = useBest(`minesweeper-${level}`, 'lower');
 
   const { status, cells, cols } = field;
+  const seconds = useStopwatch(status === 'playing');
   const over = status === 'won' || status === 'lost';
-
-  useEffect(() => {
-    if (status !== 'playing') return;
-    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - startedAt) / 1000)), 250);
-    return () => clearInterval(timer);
-  }, [status, startedAt]);
 
   const openCell = (index: number) => {
     const next = open(field, index);
     if (next === field) return;
-    const start = status === 'ready' ? Date.now() : startedAt;
-    if (status === 'ready') setStartedAt(start);
-    if (next.status === 'won') {
-      const time = Math.floor((Date.now() - start) / 1000);
-      setSeconds(time);
-      recordBest(time);
-    }
+    if (next.status === 'won') recordBest(seconds);
     setField(next);
   };
 
@@ -61,8 +49,8 @@ const Minesweeper = ({ setup }: GameProps) => {
       <Stats
         items={[
           ['Mines left', field.mines - flagCount(field)],
-          ['Time', `${seconds}s`],
-          ['Best', best === null ? 'None' : `${best}s`],
+          ['Time', formatTime(seconds)],
+          ['Best', best === null ? 'None' : formatTime(best)],
         ]}
       />
       <Button

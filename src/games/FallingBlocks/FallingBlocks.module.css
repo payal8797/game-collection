@@ -1,0 +1,29 @@
+.table { display: flex; justify-content: center; gap: 12px; width: 100%; }
+.board {
+  /* Tall board, so it's sized to leave room for the header and controls. */
+  width: clamp(170px, calc((100dvh - 330px) / 2), 300px); display: grid; grid-template-columns: repeat(10, 1fr); gap: 1px;
+  padding: 6px; border-radius: 10px; background: var(--ink); align-self: flex-start;
+}
+.board .square { aspect-ratio: 1; border-radius: 3px; background: #ffffff12; }
+.board .square[data-ghost] { background: transparent; box-shadow: inset 0 0 0 2px #ffffff80; }
+.square[data-kind='I'] { background: #4fd1e8; fill: #4fd1e8; }
+.square[data-kind='O'] { background: var(--yellow); fill: var(--yellow); }
+.square[data-kind='T'] { background: #a98bff; fill: #a98bff; }
+.square[data-kind='S'] { background: #3fd08c; fill: #3fd08c; }
+.square[data-kind='Z'] { background: #ff6259; fill: #ff6259; }
+.square[data-kind='J'] { background: #5c8bff; fill: #5c8bff; }
+.square[data-kind='L'] { background: #ff9d57; fill: #ff9d57; }
+.board[data-over] { filter: grayscale(0.85); }
+
+.next { width: 84px; align-self: flex-start; padding: 8px 10px 12px; border-radius: 10px; background: var(--ink); text-align: center; font-size: 0.875rem; }
+.next svg { display: block; margin-top: 8px; }
+
+.controls { display: flex; gap: 8px; margin-top: 16px; }
+.controls button {
+  width: 58px; height: 54px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 10px;
+  background: #fff; color: var(--ink); cursor: pointer; touch-action: manipulation;
+}
+.controls button:active { background: var(--yellow); }
+.controls button:disabled { opacity: 0.5; cursor: default; }
+.controls svg { width: 28px; }
+@media (hover: hover) and (pointer: fine) { .controls { display: none; } }

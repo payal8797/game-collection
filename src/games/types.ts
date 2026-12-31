@@ -48,6 +48,8 @@ export interface SetupOption {
   /** Used instead of `label` when only one person is setting up the game. */
   ownLabel?: string;
   choices: string[];
+  /** Selected at first. The first choice if left out. */
+  initial?: string;
 }
 
 export interface GameProps {

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useKeys } from './useKeys';
 
 export type Direction = 'up' | 'down' | 'left' | 'right';
 
@@ -9,16 +9,9 @@ const KEYS: Record<string, Direction> = {
   ArrowRight: 'right',
 };
 
-export const useArrowKeys = (onArrow: (direction: Direction) => void) => {
-  useEffect(() => {
-    const handle = (event: KeyboardEvent) => {
-      const direction = KEYS[event.key];
-      const inDialog = event.target instanceof Element && event.target.closest('[role="dialog"]');
-      if (!direction || inDialog) return;
-      event.preventDefault(); // Stops the page from scrolling.
-      onArrow(direction);
-    };
-    window.addEventListener('keydown', handle);
-    return () => window.removeEventListener('keydown', handle);
+export const useArrowKeys = (onArrow: (direction: Direction) => void) =>
+  useKeys((key) => {
+    if (!KEYS[key]) return false;
+    onArrow(KEYS[key]);
+    return true;
   });
-};

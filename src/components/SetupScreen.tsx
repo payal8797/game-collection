@@ -24,7 +24,7 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [options, setOptions] = useState<Record<string, string>>(
-    () => initial?.options ?? Object.fromEntries((game.options ?? []).map((option) => [option.id, option.choices[0]])),
+    () => initial?.options ?? Object.fromEntries((game.options ?? []).map((option) => [option.id, option.initial ?? option.choices[0]])),
   );
 
   const start = async (event: FormEvent) => {

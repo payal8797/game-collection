@@ -2,6 +2,8 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { GameDefinition } from '../games/types';
+import { releaseFocus } from '../games/useKeys';
+import { PauseContext } from '../games/usePaused';
 import { useTitle } from '../useTitle';
 import styles from './GameShell.module.css';
 
@@ -25,14 +27,19 @@ const GameShell = ({ game: { title, rules }, actions, children }: GameShellProps
         </Button>
         <h1 className={styles.title}>{title}</h1>
         <div className={styles.actions}>
-          <Button color="inherit" onClick={() => setShowRules(true)}>
+          <Button color="inherit" onClick={(event) => {
+              releaseFocus(event);
+              setShowRules(true);
+            }}>
             Rules
           </Button>
           {actions}
         </div>
       </header>
 
-      <main className={styles.stage}>{children}</main>
+      <main className={styles.stage}>
+        <PauseContext.Provider value={showRules}>{children}</PauseContext.Provider>
+      </main>
 
       <Dialog
         open={showRules}

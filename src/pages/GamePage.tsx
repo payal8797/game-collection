@@ -5,6 +5,7 @@ import GameShell from '../components/GameShell';
 import SetupScreen from '../components/SetupScreen';
 import { PLAYER_1, PLAYER_2 } from '../games/players';
 import type { GameDefinition, Setup } from '../games/types';
+import { releaseFocus } from '../games/useKeys';
 
 const DEFAULT_SETUP: Setup = {
   mode: 'solo',
@@ -47,7 +48,14 @@ const GamePage = ({ game }: { game: GameDefinition }) => {
           Change setup
         </Button>
       )}
-      <Button variant="contained" color="secondary" onClick={() => setRound(round + 1)}>
+      <Button
+        variant="contained"
+        color="secondary"
+        onClick={(event) => {
+          releaseFocus(event);
+          setRound(round + 1);
+        }}
+      >
         Restart
       </Button>
     </>

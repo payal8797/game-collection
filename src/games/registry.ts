@@ -1,4 +1,7 @@
+import { brickBreaker } from './BrickBreaker/game';
+import { colorEcho } from './ColorEcho/game';
 import { dotsAndBoxes } from './DotsAndBoxes/game';
+import { fallingBlocks } from './FallingBlocks/game';
 import { fourInARow } from './FourInARow/game';
 import { game2048 } from './Game2048/game';
 import { gomoku } from './Gomoku/game';
@@ -7,8 +10,11 @@ import { memoryMatch } from './MemoryMatch/game';
 import { minesweeper } from './Minesweeper/game';
 import { reversi } from './Reversi/game';
 import { slidingPuzzle } from './SlidingPuzzle/game';
+import { snake } from './Snake/game';
+import { sudoku } from './Sudoku/game';
 import { ticTacToe } from './TicTacToe/game';
 import type { GameDefinition } from './types';
+import { wordGuess } from './WordGuess/game';
 
 /** Every game on the site, in home page order. Add new games here. */
 export const games: GameDefinition[] = [
@@ -18,9 +24,15 @@ export const games: GameDefinition[] = [
   gomoku,
   reversi,
   hangman,
-  memoryMatch,
+  wordGuess,
+  snake,
+  fallingBlocks,
+  brickBreaker,
   minesweeper,
   game2048,
+  sudoku,
+  colorEcho,
+  memoryMatch,
   slidingPuzzle,
 ];
 
