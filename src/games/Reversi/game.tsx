@@ -24,7 +24,7 @@ export const reversi: GameDefinition = {
   blurb: 'Trap a line of discs to flip them.',
   color: '#25c281',
   Cover,
-  modes: ['bot', 'local'],
+  modes: ['bot', 'online', 'local'],
   rules: {
     goal: 'Have the most discs when nobody can move.',
     steps: [

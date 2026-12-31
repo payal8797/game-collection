@@ -20,7 +20,7 @@ export const fourInARow: GameDefinition = {
   blurb: 'Drop discs and line up four first.',
   color: '#ffc531',
   Cover,
-  modes: ['bot', 'local'],
+  modes: ['bot', 'online', 'local'],
   rules: {
     goal: 'Be the first to line up four of your discs.',
     steps: [

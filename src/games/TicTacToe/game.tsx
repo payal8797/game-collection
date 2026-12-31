@@ -18,8 +18,8 @@ export const ticTacToe: GameDefinition = {
   blurb: 'Three in a row, over in a minute.',
   color: '#2f6bff',
   Cover,
-  modes: ['bot', 'local'],
-  options: [{ id: 'mark', label: 'Player 1 plays as', botLabel: 'You play as', choices: ['X', 'O'] }],
+  modes: ['bot', 'online', 'local'],
+  options: [{ id: 'mark', label: 'Player 1 plays as', ownLabel: 'You play as', choices: ['X', 'O'] }],
   rules: {
     goal: 'Be the first to get three of your marks in a row.',
     steps: [

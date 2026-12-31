@@ -24,7 +24,7 @@ export const gomoku: GameDefinition = {
   blurb: 'Five in a row on a big board.',
   color: '#e8b46a',
   Cover,
-  modes: ['bot', 'local'],
+  modes: ['bot', 'online', 'local'],
   rules: {
     goal: 'Be the first to get five of your stones in a row.',
     steps: [

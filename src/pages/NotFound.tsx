@@ -1,7 +1,7 @@
 import { Button } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { useTitle } from '../useTitle';
-import styles from './GamePage.module.css';
+import styles from '../components/GameShell.module.css';
 
 const NotFound = () => {
   useTitle('Game not found');

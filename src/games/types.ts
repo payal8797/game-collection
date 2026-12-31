@@ -28,16 +28,31 @@ export interface Setup {
   options: Record<string, string>;
 }
 
+export interface Turn {
+  player: Player;
+  move: number;
+}
+
+/** Connects a game to a friend's device. */
+export interface Online {
+  /** Which player this device is. */
+  seat: Player;
+  turns: Turn[];
+  send: (turn: Turn) => void;
+  onOverChange: (over: boolean) => void;
+}
+
 export interface SetupOption {
   id: string;
   label: string;
-  /** Used instead of `label` when playing the bot. */
-  botLabel?: string;
+  /** Used instead of `label` when only one person is setting up the game. */
+  ownLabel?: string;
   choices: string[];
 }
 
 export interface GameProps {
   setup: Setup;
+  online?: Online;
 }
 
 export interface GameDefinition {

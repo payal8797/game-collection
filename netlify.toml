@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # Firebase web keys are public, so tell Netlify's secret scan to allow this one.
+  SECRETS_SCAN_SMART_DETECTION_OMIT_VALUES = "AIzaSyAnYgCwjXoxx9-c3S65cP5cspLKX7FTJFw"
 
 # Send every address to the app so links to a specific game work.
 [[redirects]]

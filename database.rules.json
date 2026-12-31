@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists() && newData.child('players/0/uid').val() === auth.uid && !newData.child('players/1').exists() && !newData.child('turns').exists() && newData.child('round').val() === 0",
+        ".validate": "$code.matches(/^[A-Z0-9]{5}$/) && newData.hasChildren(['game', 'first', 'round', 'createdAt', 'players'])",
+        "game": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "options": {
+          "$option": { ".validate": "$option.length <= 20 && newData.isString() && newData.val().length <= 20" }
+        },
+        "first": { ".validate": "newData.val() === 0 || newData.val() === 1" },
+        "createdAt": { ".validate": "newData.isNumber()" },
+        "round": {
+          ".write": "auth != null && data.exists() && newData.val() === data.val() + 1 && (data.parent().child('players/0/uid').val() === auth.uid || data.parent().child('players/1/uid').val() === auth.uid)",
+          ".validate": "newData.isNumber()"
+        },
+        "players": {
+          "$seat": {
+            ".write": "auth != null && data.parent().parent().exists() && newData.child('uid').val() === auth.uid && (data.child('uid').val() === auth.uid || ($seat === '1' && !data.exists() && data.parent().child('0/uid').val() !== auth.uid))",
+            ".validate": "($seat === '0' || $seat === '1') && newData.hasChildren(['uid', 'name', 'online'])",
+            "uid": { ".validate": "newData.val() === auth.uid" },
+            "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
+            "online": { ".validate": "newData.isBoolean()" },
+            "$other": { ".validate": false }
+          }
+        },
+        "turns": {
+          "$round": {
+            "$number": {
+              ".write": "auth != null && !data.exists() && newData.exists() && $round === 'r' + data.parent().parent().parent().child('round').val() && ((newData.child('player').val() === 0 && data.parent().parent().parent().child('players/0/uid').val() === auth.uid) || (newData.child('player').val() === 1 && data.parent().parent().parent().child('players/1/uid').val() === auth.uid))",
+              ".validate": "$number.matches(/^[0-9]{3}$/) && newData.hasChildren(['player', 'move'])",
+              "player": { ".validate": "newData.isNumber()" },
+              "move": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000" },
+              "$other": { ".validate": false }
+            }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

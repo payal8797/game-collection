@@ -17,7 +17,7 @@ export const dotsAndBoxes: GameDefinition = {
   blurb: 'Draw lines, close boxes, go again.',
   color: '#8f6bff',
   Cover,
-  modes: ['bot', 'local'],
+  modes: ['bot', 'online', 'local'],
   options: [{ id: 'size', label: 'Board size', choices: ['3 × 3', '4 × 4', '5 × 5'] }],
   rules: {
     goal: 'Close more boxes than your opponent.',
