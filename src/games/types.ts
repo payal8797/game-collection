@@ -10,10 +10,17 @@ export const MODE_LABELS: Record<Mode, string> = {
   online: 'Online with a friend',
 };
 
+export const DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const;
+export type Difficulty = (typeof DIFFICULTIES)[number];
+
 /** What was picked on the setup screen. */
 export interface Setup {
   mode: Mode;
+  /** In bot mode the second player is the bot. */
   players: [string, string];
+  /** Index of the player who moves first. */
+  first: 0 | 1;
+  difficulty: Difficulty;
   /** Chosen value for each of the game's setup options, by option id. */
   options: Record<string, string>;
 }
@@ -21,6 +28,8 @@ export interface Setup {
 export interface SetupOption {
   id: string;
   label: string;
+  /** Used instead of `label` when playing the bot. */
+  botLabel?: string;
   choices: string[];
 }
 

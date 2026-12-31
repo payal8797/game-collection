@@ -1,6 +1,7 @@
 import { Button, TextField, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import { useState, type FormEvent } from 'react';
-import { MODE_LABELS, type GameDefinition, type Mode, type Setup } from '../games/types';
+import { BOT, isDefaultName, PLAYER_1, PLAYER_2, YOU } from '../games/players';
+import { DIFFICULTIES, MODE_LABELS, type Difficulty, type GameDefinition, type Mode, type Setup } from '../games/types';
 import styles from './SetupScreen.module.css';
 
 interface SetupScreenProps {
@@ -11,7 +12,12 @@ interface SetupScreenProps {
 
 const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
   const [mode, setMode] = useState<Mode>(initial?.mode ?? game.modes[0]);
-  const [names, setNames] = useState<[string, string]>(initial?.players ?? ['', '']);
+  const [names, setNames] = useState(() =>
+    (initial?.players ?? ['', '']).map((name) => (isDefaultName(name) ? '' : name)),
+  );
+  const [difficulty, setDifficulty] = useState<Difficulty>(initial?.difficulty ?? 'Medium');
+  const [first, setFirst] = useState<0 | 1>(initial?.first ?? 0);
+  const vsBot = mode === 'bot';
   const [options, setOptions] = useState<Record<string, string>>(
     () =>
       initial?.options ??
@@ -22,7 +28,11 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
     event.preventDefault();
     onStart({
       mode,
-      players: [names[0].trim() || 'Player 1', names[1].trim() || 'Player 2'],
+      players: vsBot
+        ? [names[0].trim() || YOU, BOT]
+        : [names[0].trim() || PLAYER_1, names[1].trim() || PLAYER_2],
+      first: vsBot ? first : 0,
+      difficulty,
       options,
     });
   };
@@ -57,10 +67,27 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
         </div>
       )}
 
+      {vsBot && (
+        <>
+          <Choice
+            label="How good is the bot?"
+            value={difficulty}
+            choices={DIFFICULTIES.map((value) => ({ value, label: value }))}
+            onChange={(value) => setDifficulty(value as Difficulty)}
+          />
+          <Choice
+            label="Who goes first?"
+            value={first === 0 ? YOU : BOT}
+            choices={[YOU, BOT].map((value) => ({ value, label: value }))}
+            onChange={(value) => setFirst(value === YOU ? 0 : 1)}
+          />
+        </>
+      )}
+
       {game.options?.map((option) => (
         <Choice
           key={option.id}
-          label={option.label}
+          label={(vsBot && option.botLabel) || option.label}
           value={options[option.id]}
           choices={option.choices.map((value) => ({ value, label: value }))}
           onChange={(value) => setOptions({ ...options, [option.id]: value })}

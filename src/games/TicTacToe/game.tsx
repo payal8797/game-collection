@@ -18,12 +18,12 @@ export const ticTacToe: GameDefinition = {
   blurb: 'Three in a row, over in a minute.',
   color: '#2f6bff',
   Cover,
-  modes: ['local'],
-  options: [{ id: 'mark', label: 'Player 1 plays as', choices: ['X', 'O'] }],
+  modes: ['bot', 'local'],
+  options: [{ id: 'mark', label: 'Player 1 plays as', botLabel: 'You play as', choices: ['X', 'O'] }],
   rules: {
     goal: 'Be the first to get three of your marks in a row.',
     steps: [
-      'Player 1 picks X or O and goes first.',
+      'Pick X or O. Player 1 goes first, or choose who starts when you play the bot.',
       'Take turns placing a mark in an empty square.',
       'Three in a row wins: across, down or diagonally.',
       'If every square is filled and nobody has three in a row, it’s a draw.',

@@ -2,11 +2,18 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/
 import { Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SetupScreen from '../components/SetupScreen';
+import { PLAYER_1, PLAYER_2 } from '../games/players';
 import type { GameDefinition, Setup } from '../games/types';
 import { useTitle } from '../useTitle';
 import styles from './GamePage.module.css';
 
-const DEFAULT_SETUP: Setup = { mode: 'solo', players: ['Player 1', 'Player 2'], options: {} };
+const DEFAULT_SETUP: Setup = {
+  mode: 'solo',
+  players: [PLAYER_1, PLAYER_2],
+  first: 0,
+  difficulty: 'Medium',
+  options: {},
+};
 
 const GamePage = ({ game }: { game: GameDefinition }) => {
   const { title, modes, options, rules, Play } = game;

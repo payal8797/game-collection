@@ -1,6 +1,9 @@
 import { useState, type CSSProperties } from 'react';
 import Status from '../../components/Status';
+import { turnText, winText } from '../players';
 import type { GameProps } from '../types';
+import { useBotTurn } from '../useBotTurn';
+import { chooseColumn } from './bot';
 import { COLS, dropDisc, emptyBoard, isFull, landingRow, winningCells, type Cell, type Disc } from './logic';
 import styles from './FourInARow.module.css';
 
@@ -8,7 +11,7 @@ const DISCS: [Disc, Disc] = ['Red', 'Yellow'];
 
 const FourInARow = ({ setup }: GameProps) => {
   const [board, setBoard] = useState(emptyBoard);
-  const [turn, setTurn] = useState<0 | 1>(0);
+  const [turn, setTurn] = useState(setup.first);
   const [lastMove, setLastMove] = useState<Cell | null>(null);
 
   const winners = lastMove && winningCells(board, lastMove);
@@ -22,11 +25,14 @@ const FourInARow = ({ setup }: GameProps) => {
     setTurn(turn === 0 ? 1 : 0);
   };
 
+  const botTurn = setup.mode === 'bot' && turn === 1 && !over;
+  useBotTurn(botTurn, () => play(chooseColumn(board, DISCS[1], setup.difficulty)));
+
   const status = winners
-    ? `${setup.players[DISCS.indexOf(board[winners[0][0]][winners[0][1]]!)]} wins!`
+    ? winText(setup.players[DISCS.indexOf(board[winners[0][0]][winners[0][1]]!)])
     : over
       ? 'It’s a draw!'
-      : `${setup.players[turn]}’s turn (${DISCS[turn].toLowerCase()})`;
+      : `${turnText(setup.players[turn])} (${DISCS[turn].toLowerCase()})`;
 
   return (
     <>
@@ -40,8 +46,8 @@ const FourInARow = ({ setup }: GameProps) => {
               type="button"
               className={styles.column}
               aria-label={`Column ${col + 1}, top to bottom: ${discs.map((disc) => disc ?? 'empty').join(', ')}`}
-              aria-disabled={over || landingRow(board, col) < 0}
-              onClick={() => play(col)}
+              aria-disabled={over || botTurn || landingRow(board, col) < 0}
+              onClick={() => !botTurn && play(col)}
             >
               {discs.map((disc, row) => (
                 <span key={row} className={styles.hole}>

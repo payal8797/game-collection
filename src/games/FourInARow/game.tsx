@@ -20,11 +20,11 @@ export const fourInARow: GameDefinition = {
   blurb: 'Drop discs and line up four first.',
   color: '#ffc531',
   Cover,
-  modes: ['local'],
+  modes: ['bot', 'local'],
   rules: {
     goal: 'Be the first to line up four of your discs.',
     steps: [
-      'Player 1 is red and goes first. Player 2 is yellow.',
+      'Player 1 is red and goes first. Player 2, or the bot, is yellow. Against the bot, you choose who starts.',
       'Take turns choosing a column. Your disc falls to the lowest empty space.',
       'Four in a row wins: across, down or diagonally.',
       'If the board fills up with no winner, it’s a draw.',

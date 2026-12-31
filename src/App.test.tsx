@@ -16,6 +16,8 @@ const open = (path: string) => {
 
 const startGame = () => userEvent.click(screen.getByRole('button', { name: 'Start game' }));
 
+const pickLocal = () => userEvent.click(screen.getByRole('button', { name: 'Two players, one device' }));
+
 test('home lists every game and filters them', async () => {
   open('/');
   expect(screen.getAllByRole('listitem')).toHaveLength(games.length);
@@ -30,6 +32,7 @@ test('an unknown address says so', () => {
 
 test('Tic Tac Toe uses the chosen names and mark, and restarts with them', async () => {
   open('/tic-tac-toe');
+  await pickLocal();
   await userEvent.type(screen.getByLabelText('Player 1'), 'Ana');
   await userEvent.click(screen.getByRole('button', { name: 'O' }));
   await startGame();
@@ -46,6 +49,7 @@ test('Tic Tac Toe uses the chosen names and mark, and restarts with them', async
 
 test('Four in a Row ends in a draw when the board fills up', async () => {
   open('/four-in-a-row');
+  await pickLocal();
   await startGame();
   await screen.findByText(/turn \(red\)/);
   // Columns 1-2, 3-4 and 5-6 are filled in pairs, then column 7, so no line reaches four.
@@ -85,4 +89,20 @@ test('Memory Match ignores a third card until a miss flips back', async () => {
   expect(cards[6]).toHaveAttribute('data-state', 'matched');
   expect(screen.getByRole('status')).toHaveTextContent('Moves: 2');
   vi.restoreAllMocks();
+});
+
+test.each([
+  ['/tic-tac-toe', /^Row/, /: O$/],
+  ['/four-in-a-row', /^Column/, /Yellow/],
+])('the bot goes first when asked, and you cannot move on its turn: %s', async (path, moves, botMove) => {
+  open(path);
+  await userEvent.click(screen.getByRole('button', { name: 'Bot' }));
+  await startGame();
+  const [firstMove] = await screen.findAllByRole('button', { name: moves });
+  expect(screen.getByRole('status')).toHaveTextContent('Bot’s turn');
+  const before = firstMove.getAttribute('aria-label');
+  fireEvent.click(firstMove);
+  expect(firstMove).toHaveAttribute('aria-label', before);
+  expect(await screen.findByText(/^Your turn/, {}, { timeout: 3000 })).toBeInTheDocument();
+  expect(screen.getAllByRole('button', { name: botMove })).toHaveLength(1);
 });
