@@ -1,9 +1,15 @@
 import { Button, TextField } from '@mui/material';
-import { useState } from 'react';
-import type { GameDefinition } from '../games/types';
+import { useState, type ReactNode } from 'react';
+import type { AnyGame } from '../games/types';
 import styles from './OnlinePage.module.css';
 
-const Invite = ({ game }: { game: GameDefinition }) => {
+interface InviteProps {
+  game: AnyGame;
+  /** Shown under the link, in place of the usual waiting message. */
+  children?: ReactNode;
+}
+
+const Invite = ({ game, children }: InviteProps) => {
   const [copied, setCopied] = useState(false);
   const link = window.location.href;
 
@@ -21,7 +27,7 @@ const Invite = ({ game }: { game: GameDefinition }) => {
 
   return (
     <section className={styles.card}>
-      <h2>Send this link to a friend</h2>
+      <h2>{game.seats ? 'Send this link to your friends' : 'Send this link to a friend'}</h2>
       <TextField
         label="Game link"
         value={link}
@@ -38,7 +44,7 @@ const Invite = ({ game }: { game: GameDefinition }) => {
           </Button>
         )}
       </div>
-      <p role="status">Waiting for your friend. The game starts here as soon as they join.</p>
+      {children ?? <p role="status">Waiting for your friend. The game starts here as soon as they join.</p>}
     </section>
   );
 };

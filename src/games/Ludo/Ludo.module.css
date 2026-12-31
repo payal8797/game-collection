@@ -1,0 +1,10 @@
+.board { position: relative; width: min(520px, 100%, calc(100vh - 330px)); min-width: min(300px, 100%); border: 5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.board svg { display: block; width: 100%; }
+.piece {
+  position: absolute; width: 5.2%; aspect-ratio: 1; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink), 0 2px 3px #0006;
+  transform: translate(-50%, -50%); transition: left 0.4s, top 0.4s; cursor: default;
+}
+.piece[data-movable] { z-index: 1; cursor: pointer; animation: pulse 0.8s ease-in-out infinite alternate; }
+/* A larger area to tap on phones. */
+.piece[data-movable]::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
+@keyframes pulse { to { box-shadow: 0 0 0 2px var(--ink), 0 0 0 7px #17213c70; transform: translate(-50%, -50%) scale(1.18); } }

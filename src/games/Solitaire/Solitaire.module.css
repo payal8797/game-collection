@@ -1,0 +1,26 @@
+.table {
+  --gap: clamp(4px, 1.2vw, 12px);
+  --card-width: min(88px, calc((100vw - 32px - 6 * var(--gap)) / 7));
+  --down-gap: calc(var(--card-width) * 0.16);
+  --up-gap: calc(var(--card-width) * 0.38);
+}
+.top, .piles { display: grid; grid-template-columns: repeat(7, var(--card-width)); gap: var(--gap); }
+.top { height: calc(var(--card-width) * 1.4); margin-bottom: calc(var(--card-width) * 0.3); }
+.waste { position: relative; grid-column: span 2; }
+.foundation { position: relative; }
+.pile {
+  position: relative; min-height: calc(var(--card-width) * 4);
+  height: calc(var(--card-width) * 1.4 + var(--down) * var(--down-gap) + var(--up) * var(--up-gap));
+}
+.card { position: absolute; left: 0; top: 0; display: block; padding: 0; border: 0; border-radius: calc(var(--card-width) * 0.1); background: none; font: inherit; }
+button.card { cursor: grab; touch-action: none; }
+.card[data-selected] { box-shadow: 0 0 0 4px var(--yellow); }
+.card[data-dragged] { opacity: 0; }
+.slot {
+  display: grid; place-items: center; width: var(--card-width); height: calc(var(--card-width) * 1.4); padding: 0; border: 0;
+  border-radius: calc(var(--card-width) * 0.1); background: var(--felt-dark); color: #fff; font-size: calc(var(--card-width) * 0.45); cursor: pointer;
+}
+.slot > svg { opacity: 0.45; filter: brightness(0) invert(1); }
+.slot:disabled { opacity: 0.4; cursor: default; }
+.dragging { position: fixed; z-index: 2; pointer-events: none; filter: drop-shadow(0 8px 8px #0006); }
+.buttons { display: flex; gap: 12px; margin-top: 20px; }

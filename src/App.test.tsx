@@ -16,7 +16,7 @@ const open = (path: string) => {
 
 const startGame = () => userEvent.click(screen.getByRole('button', { name: 'Start game' }));
 
-const pickLocal = () => userEvent.click(screen.getByRole('button', { name: 'Two players, one device' }));
+const pickLocal = () => userEvent.click(screen.getByRole('button', { name: 'Share one device' }));
 
 test('home lists every game and filters them', async () => {
   open('/');
@@ -109,6 +109,7 @@ test.each([
 
 test.each(games.map((game) => [game.title, game] as const))('%s opens and starts', async (_, game) => {
   open(`/${game.slug}`);
+  if (game.modes[0] === 'online') await pickLocal();
   const start = screen.queryByRole('button', { name: 'Start game' });
   if (start) await userEvent.click(start);
   expect(await screen.findByRole('button', { name: 'Restart' })).toBeInTheDocument();

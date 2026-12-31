@@ -1,0 +1,13 @@
+.players {
+  list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  width: min(560px, 100%); margin: 0 0 20px; padding: 0;
+}
+.players li {
+  display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; padding: 6px 12px;
+  border: 3px solid transparent; border-radius: 10px; background: var(--felt-dark);
+}
+.players li[data-active] { border-color: var(--yellow); }
+.players li[data-away] .swatch { opacity: 0.4; }
+.swatch { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.detail { font-family: var(--display); font-size: 1.2rem; }

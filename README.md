@@ -23,3 +23,13 @@ npm run build    # output goes to build/
 2. Add it to the list in `src/games/registry.ts`.
 
 The home page, address, setup screen, rules popup and Restart button come from that definition.
+
+## Two players or a group
+
+- Two-player games have an `engine.ts` for `useTurnGame`.
+- Games for more people set `seats` in `game.tsx`. Turn-based ones use `useGroupGame`. Take all luck from the seed it gives you (see `random.ts`), so every device sees the same dice and cards.
+- Every move is a single number below 1,000.
+
+## Online play
+
+Online games use Firebase. `database.rules.json` decides who can read and write what. Changing the file isn't enough: paste it into Firebase console → Realtime Database → Rules and press Publish.

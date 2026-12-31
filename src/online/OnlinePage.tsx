@@ -1,16 +1,18 @@
-import { Button, TextField } from '@mui/material';
-import { Suspense, useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Button } from '@mui/material';
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import GameShell from '../components/GameShell';
 import { PLAYER_2, YOU } from '../games/players';
-import type { GameDefinition, Player, Setup } from '../games/types';
+import type { AnyGame, GameDefinition, Player, Setup } from '../games/types';
+import GroupRoom from './GroupRoom';
 import Invite from './Invite';
+import JoinForm from './JoinForm';
+import Message from './Message';
 import styles from './OnlinePage.module.css';
 import { getTurns, joinRoom, sendTurn, startNextRound, trackPresence, type Room, type RoomPlayer } from './room';
 import { useRoom } from './useRoom';
 
 interface OnlinePageProps {
-  game: GameDefinition;
+  game: AnyGame;
   code: string;
 }
 
@@ -40,6 +42,7 @@ const OnlinePage = ({ game, code }: OnlinePageProps) => {
   }
 
   const { room, uid } = state;
+  if (game.seats) return <GroupRoom game={game} code={code} room={room} uid={uid} />;
   const [host, guest] = [room.players[0], room.players[1]];
 
   if (host.uid === uid) {
@@ -61,62 +64,8 @@ const OnlinePage = ({ game, code }: OnlinePageProps) => {
   }
   return (
     <GameShell game={game}>
-      <JoinForm host={host.name} title={game.title} onJoin={(name) => joinRoom(code, uid, name)} />
+      <JoinForm host={host.name} title={game.title} onJoin={(name) => joinRoom(code, uid, name || PLAYER_2)} />
     </GameShell>
-  );
-};
-
-const Message = ({ game, title, children }: { game: GameDefinition; title: string; children: ReactNode }) => (
-  <GameShell game={game}>
-    <h2>{title}</h2>
-    <p>{children}</p>
-    <Button component={Link} to={`/${game.slug}`} variant="contained" color="secondary">
-      Start a new game
-    </Button>
-  </GameShell>
-);
-
-interface JoinFormProps {
-  host: string;
-  title: string;
-  onJoin: (name: string) => Promise<void>;
-}
-
-const JoinForm = ({ host, title, onJoin }: JoinFormProps) => {
-  const [name, setName] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const join = async (event: FormEvent) => {
-    event.preventDefault();
-    setBusy(true);
-    setFailed(false);
-    try {
-      await onJoin(name.trim() || PLAYER_2);
-    } catch {
-      setFailed(true);
-      setBusy(false);
-    }
-  };
-
-  return (
-    <form className={styles.card} onSubmit={join}>
-      <h2>
-        {host} invited you to play {title}
-      </h2>
-      <TextField
-        label="Your name"
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        slotProps={{ htmlInput: { maxLength: 20 } }}
-        autoComplete="off"
-        error={failed}
-        helperText={failed && 'Couldn’t join. Check your connection and try again.'}
-      />
-      <Button type="submit" variant="contained" size="large" disabled={busy}>
-        {busy ? 'Joining…' : 'Join game'}
-      </Button>
-    </form>
   );
 };
 

@@ -1,14 +1,14 @@
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import type { GameDefinition } from '../games/types';
+import type { AnyGame } from '../games/types';
 import { releaseFocus } from '../games/useKeys';
 import { PauseContext } from '../games/usePaused';
 import { useTitle } from '../useTitle';
 import styles from './GameShell.module.css';
 
 interface GameShellProps {
-  game: GameDefinition;
+  game: AnyGame;
   /** Extra header buttons. */
   actions?: ReactNode;
   children: ReactNode;

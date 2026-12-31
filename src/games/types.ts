@@ -6,8 +6,8 @@ export type Mode = 'solo' | 'bot' | 'local' | 'online';
 export const MODE_LABELS: Record<Mode, string> = {
   solo: 'Solo',
   bot: 'Against the bot',
-  local: 'Two players, one device',
-  online: 'Online with a friend',
+  local: 'Share one device',
+  online: 'Online with friends',
 };
 
 /** Index into `Setup.players`. */
@@ -59,7 +59,63 @@ export interface GameProps {
   online?: Online;
 }
 
-export interface GameDefinition {
+/** What was picked on the setup screen of a game for more than two. */
+export interface GroupSetup {
+  mode: Mode;
+  /** In bot mode everyone after the first player is a bot. */
+  players: string[];
+  first: number;
+  difficulty: Difficulty;
+  options: Record<string, string>;
+}
+
+export interface GroupTurn {
+  player: number;
+  move: number;
+  /** Who made the move, when someone else's device plays for a player who left. */
+  by?: number;
+}
+
+/** Something that happened in a game where everyone can act at once. */
+export interface TableEvent {
+  player: number;
+  /** When it happened, in milliseconds. */
+  at: number;
+  kind: string;
+  text: string;
+}
+
+export interface Progress {
+  typed: number;
+  at: number;
+}
+
+/** Connects a group game to everyone else's devices. */
+export interface GroupOnline {
+  id: string;
+  seat: number;
+  /** The same for everyone, so dice and shuffles match on every device. */
+  seed: number;
+  /** Which players have left the page. */
+  away: boolean[];
+  onOverChange: (over: boolean) => void;
+  turns: GroupTurn[];
+  send: (turn: GroupTurn) => void;
+  events: TableEvent[];
+  sendEvent: (kind: string, text: string) => void;
+  progress: Record<number, Progress | undefined>;
+  sendProgress: (typed: number) => void;
+  startedAt: number;
+  /** The server's clock, so every device agrees on the time. */
+  now: () => number;
+}
+
+export interface GroupGameProps {
+  setup: GroupSetup;
+  online?: GroupOnline;
+}
+
+interface BaseDefinition {
   slug: string;
   title: string;
   blurb: string;
@@ -71,6 +127,18 @@ export interface GameDefinition {
   /** Setup questions that make no sense for this game. */
   skipSetup?: ('difficulty' | 'first')[];
   rules: { goal: string; steps: string[]; tips?: string[] };
+}
+
+export interface GameDefinition extends BaseDefinition {
+  seats?: undefined;
   /** Loaded only when the game is opened. */
   Play: ComponentType<GameProps>;
 }
+
+export interface GroupGameDefinition extends BaseDefinition {
+  /** The most players on one device or with bots, and online. */
+  seats: { table: number; online: number };
+  Play: ComponentType<GroupGameProps>;
+}
+
+export type AnyGame = GameDefinition | GroupGameDefinition;

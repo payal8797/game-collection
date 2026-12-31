@@ -1,10 +1,11 @@
 import { Button } from '@mui/material';
-import { Suspense, useState } from 'react';
+import { Suspense, useState, type ComponentType, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GameShell from '../components/GameShell';
+import GroupSetupScreen from '../components/GroupSetupScreen';
 import SetupScreen from '../components/SetupScreen';
 import { PLAYER_1, PLAYER_2 } from '../games/players';
-import type { GameDefinition, Setup } from '../games/types';
+import type { AnyGame, GroupSetup, Setup } from '../games/types';
 import { releaseFocus } from '../games/useKeys';
 
 const DEFAULT_SETUP: Setup = {
@@ -15,17 +16,43 @@ const DEFAULT_SETUP: Setup = {
   options: {},
 };
 
-const GamePage = ({ game }: { game: GameDefinition }) => {
-  const { modes, options, Play } = game;
+const GamePage = ({ game }: { game: AnyGame }) => {
+  if (game.seats) {
+    return (
+      <Table<GroupSetup>
+        game={game}
+        Play={game.Play}
+        renderSetup={(initial, onStart) => <GroupSetupScreen game={game} initial={initial} onStart={onStart} />}
+      />
+    );
+  }
   // A solo-only game with no options has nothing to ask, so it starts straight away.
-  const needsSetup = modes.some((mode) => mode !== 'solo') || Boolean(options?.length);
+  const needsSetup = game.modes.some((mode) => mode !== 'solo') || Boolean(game.options?.length);
+  return (
+    <Table<Setup>
+      game={game}
+      Play={game.Play}
+      ready={needsSetup ? undefined : DEFAULT_SETUP}
+      renderSetup={(initial, onStart) => <SetupScreen game={game} initial={initial} onStart={onStart} />}
+    />
+  );
+};
 
+interface TableProps<AnySetup> {
+  game: AnyGame;
+  Play: ComponentType<{ setup: AnySetup }>;
+  /** Used instead of asking. */
+  ready?: AnySetup;
+  renderSetup: (initial: AnySetup | undefined, onStart: (setup: AnySetup) => Promise<void>) => ReactNode;
+}
+
+const Table = <AnySetup extends Setup | GroupSetup>({ game, Play, ready, renderSetup }: TableProps<AnySetup>) => {
   const navigate = useNavigate();
-  const [setup, setSetup] = useState<Setup | null>(needsSetup ? null : DEFAULT_SETUP);
-  const [lastSetup, setLastSetup] = useState<Setup>();
+  const [setup, setSetup] = useState<AnySetup | null>(ready ?? null);
+  const [lastSetup, setLastSetup] = useState<AnySetup>();
   const [round, setRound] = useState(0);
 
-  const start = async (next: Setup) => {
+  const start = async (next: AnySetup) => {
     if (next.mode === 'online') {
       const { createRoom } = await import('../online/room');
       const code = await createRoom({
@@ -33,6 +60,7 @@ const GamePage = ({ game }: { game: GameDefinition }) => {
         options: next.options,
         first: next.first,
         name: next.players[0],
+        seats: game.seats?.online,
       });
       navigate(`/play/${game.slug}/${code}`);
       return;
@@ -43,7 +71,7 @@ const GamePage = ({ game }: { game: GameDefinition }) => {
 
   const actions = setup && (
     <>
-      {needsSetup && (
+      {!ready && (
         <Button color="inherit" onClick={() => setSetup(null)}>
           Change setup
         </Button>
@@ -68,7 +96,7 @@ const GamePage = ({ game }: { game: GameDefinition }) => {
           <Play key={round} setup={setup} />
         </Suspense>
       ) : (
-        <SetupScreen game={game} initial={lastSetup} onStart={start} />
+        renderSetup(lastSetup, start)
       )}
     </GameShell>
   );

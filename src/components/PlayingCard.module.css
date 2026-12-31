@@ -1,0 +1,15 @@
+/* Whatever holds a card sets --card-width. */
+.card, .back {
+  display: block; position: relative; width: var(--card-width); height: calc(var(--card-width) * 1.4);
+  border-radius: calc(var(--card-width) * 0.1); box-shadow: 0 0 0 1px #17213c40, 0 1px 3px #0005; user-select: none;
+}
+.card { background: #fff; color: #17213c; font-family: var(--display); }
+.card[data-red] { color: #d9261c; }
+.back { background: #2f55c8; border: calc(var(--card-width) * 0.07) solid #fff; background-image: repeating-linear-gradient(45deg, #ffffff30 0 4px, transparent 4px 9px); }
+.suit { display: block; width: 1em; height: 1em; }
+.corner {
+  position: absolute; top: 5%; left: 8%; display: flex; align-items: center; gap: 0.1em;
+  font-size: calc(var(--card-width) * 0.32); line-height: 1; letter-spacing: -0.03em;
+}
+.corner svg { width: 0.75em; height: 0.75em; }
+.middle { position: absolute; inset: 34% 0 6%; display: grid; place-items: center; font-size: calc(var(--card-width) * 0.52); }

@@ -1,0 +1,26 @@
+.table { --card-width: clamp(76px, 20vw, 104px); display: flex; justify-content: center; gap: 28px; }
+.stock { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.stock:disabled { cursor: default; }
+.stock:disabled > :last-child { opacity: 0.75; }
+.stock:not(:disabled):hover > :first-child { outline: 4px solid var(--yellow); }
+.empty { width: var(--card-width); height: calc(var(--card-width) * 1.4); border: 3px dashed #ffffff60; border-radius: 10px; }
+.pile { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.pile > :first-child { animation: land 0.25s ease-out; }
+@keyframes land { from { transform: translateY(26px) rotate(-7deg); } }
+.suit { display: flex; align-items: center; gap: 6px; padding: 1px 10px; border-radius: 8px; background: #fff; color: var(--ink); font-weight: 600; text-transform: capitalize; }
+.suit[data-changed] { background: var(--yellow); }
+.actions { min-height: 42px; margin: 18px 0; }
+.suits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0; }
+.suits button {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px;
+  background: #fff; color: var(--ink); font: inherit; font-weight: 600; text-transform: capitalize; cursor: pointer;
+}
+.suits button:hover { background: var(--yellow); }
+.suits svg { width: 1.5em; height: 1.5em; }
+.hand { --card-width: clamp(58px, 15vw, 82px); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 6px; width: min(720px, 100%); padding-top: 8px; }
+.hand button { padding: 0; border: 0; border-radius: 9px; background: none; cursor: default; transition: transform 0.15s; }
+.hand button[data-playable] { cursor: pointer; transform: translateY(-6px); box-shadow: 0 0 0 4px var(--yellow); }
+.hand button[data-playable]:hover, .hand button[data-chosen] { transform: translateY(-14px); }
+.left { --card-width: 44px; list-style: none; width: min(560px, 100%); margin: 28px 0 0; padding: 0; }
+.left li { margin-bottom: 14px; }
+.leftCards { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
