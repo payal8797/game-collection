@@ -25,7 +25,7 @@ const Reversi = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <Scores players={setup.players} scores={scores} colors={COLORS} turn={turn} />
       <div className={styles.board}>
         {discs.map((disc, index) => {

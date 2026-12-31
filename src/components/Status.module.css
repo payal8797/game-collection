@@ -1,4 +1,6 @@
-.status {
-  margin: 0 0 24px; font-family: var(--display); font-size: 1.6rem; line-height: 1.2;
-  text-align: center; overflow-wrap: anywhere;
-}
+/* Tall enough for the button, so the board doesn't jump when the game ends. */
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 18px; min-height: 46px; margin-bottom: 14px; }
+.status { margin: 0; font-family: var(--display); font-size: 1.6rem; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.row[data-over] { animation: pop 0.35s ease-out; }
+@keyframes pop { from { transform: scale(0.8); } 60% { transform: scale(1.06); } }
+@media (max-width: 520px) { .status { font-size: 1.4rem; } }

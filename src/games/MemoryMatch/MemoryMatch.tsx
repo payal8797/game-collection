@@ -40,7 +40,7 @@ const MemoryMatch = () => {
 
   return (
     <>
-      <Status>{won ? `All matched in ${moves} moves!` : `Moves: ${moves}`}</Status>
+      <Status over={won}>{won ? `All matched in ${moves} moves!` : `Moves: ${moves}`}</Status>
       <div className={styles.grid}>
         {deck.map((letter, index) => {
           const faceUp = isFaceUp(index);

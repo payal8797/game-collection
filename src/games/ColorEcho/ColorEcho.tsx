@@ -112,7 +112,7 @@ const ColorEcho = () => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={phase === 'lost'}>{status}</Status>
       <Stats items={[['Score', round], ['Best', best ?? 0]]} />
       <div className={styles.pads} data-active={phase === 'repeating' || undefined}>
         {PADS.map(({ name }, pad) => (

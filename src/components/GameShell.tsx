@@ -5,40 +5,43 @@ import type { AnyGame } from '../games/types';
 import { releaseFocus } from '../games/useKeys';
 import { PauseContext } from '../games/usePaused';
 import { useTitle } from '../useTitle';
+import HeaderButton from './HeaderButton';
 import styles from './GameShell.module.css';
 
 interface GameShellProps {
   game: AnyGame;
   /** Extra header buttons. */
   actions?: ReactNode;
+  /** Holds timed games still. */
+  paused?: boolean;
   children: ReactNode;
 }
 
 /** The header, rules popup and table that every game sits on. */
-const GameShell = ({ game: { title, rules }, actions, children }: GameShellProps) => {
+const GameShell = ({ game: { title, rules }, actions, paused = false, children }: GameShellProps) => {
   const [showRules, setShowRules] = useState(false);
   useTitle(title);
 
   return (
     <>
       <header className={styles.header}>
-        <Button component={Link} to="/" color="inherit">
-          All games
-        </Button>
+        <HeaderButton icon="back" label="All games" component={Link} to="/" />
         <h1 className={styles.title}>{title}</h1>
         <div className={styles.actions}>
-          <Button color="inherit" onClick={(event) => {
+          <HeaderButton
+            icon="rules"
+            label="Rules"
+            onClick={(event) => {
               releaseFocus(event);
               setShowRules(true);
-            }}>
-            Rules
-          </Button>
+            }}
+          />
           {actions}
         </div>
       </header>
 
       <main className={styles.stage}>
-        <PauseContext.Provider value={showRules}>{children}</PauseContext.Provider>
+        <PauseContext.Provider value={showRules || paused}>{children}</PauseContext.Provider>
       </main>
 
       <Dialog

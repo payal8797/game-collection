@@ -19,7 +19,7 @@ const TicTacToe = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <div className={styles.board}>
         {squares.map((mark, index) => (
           <button

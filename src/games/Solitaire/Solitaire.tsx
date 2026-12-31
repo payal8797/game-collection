@@ -132,7 +132,7 @@ const Solitaire = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{won ? `You did it in ${formatTime(seconds)}!` : 'Build each suit from ace to king'}</Status>
+      <Status over={won}>{won ? `You did it in ${formatTime(seconds)}!` : 'Build each suit from ace to king'}</Status>
       <Stats items={[['Time', formatTime(seconds)], ['Moves', moves], ['Best', best === null ? 'None' : formatTime(best)]]} />
 
       <div className={styles.table} onPointerMove={slide} onPointerUp={release} onPointerCancel={cancel}>

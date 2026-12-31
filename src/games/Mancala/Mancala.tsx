@@ -65,7 +65,7 @@ const Mancala = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <p className={styles.name} data-active={turn === far || undefined}>
         ← {nameOf(far)}
       </p>

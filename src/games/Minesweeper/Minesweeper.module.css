@@ -9,7 +9,7 @@
   background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: clamp(0.85rem, 4vw, 1.15rem); line-height: 1;
   cursor: pointer; -webkit-touch-callout: none;
 }
-.field:not([data-over]) .cell[data-look='hidden']:hover { background: #cfe9de; }
+@media (hover: hover) { .field:not([data-over]) .cell[data-look='hidden']:hover { background: #cfe9de; } }
 .field[data-over] .cell { cursor: default; }
 .cell[data-look='clear'], .cell[data-look='nearby'] { background: #a9d3c2; }
 .cell[data-look='clear'] { cursor: default; }

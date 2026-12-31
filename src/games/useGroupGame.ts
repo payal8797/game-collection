@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { newSeed } from './random';
 import type { Difficulty, GroupOnline, GroupSetup, GroupTurn } from './types';
+import { useTurnAlert } from '../useTurnAlert';
 import { useBotTurn } from './useBotTurn';
 
 /** A turn-based game for two or more, as plain functions. Every move is a single number below 1000. */
@@ -58,8 +59,7 @@ export const useGroupGame = <State>(engine: GroupEngine<State>, setup: GroupSetu
     standIn ? AWAY_MS : botDelay,
   );
 
-  const onOverChange = online?.onOverChange;
-  useEffect(() => onOverChange?.(over), [onOverChange, over]);
+  useTurnAlert(online !== undefined && turn === online.seat);
 
   return { state, turn, canPlay, play, seat, turnCount: turns.length };
 };

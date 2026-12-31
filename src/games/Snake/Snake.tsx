@@ -41,7 +41,7 @@ const Snake = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{message}</Status>
+      <Status over={status === 'lost' || status === 'won'}>{message}</Status>
       <Stats items={[['Score', snakeScore(game)], ['Best', best ?? 0]]} />
       <div className={styles.board} data-lost={status === 'lost' || undefined} {...swipe}>
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label="Snake board">

@@ -1,5 +1,5 @@
 .board {
-  display: grid; grid-template-columns: repeat(13, 1fr); width: min(560px, 100%); padding: 6px;
+  display: grid; grid-template-columns: repeat(13, 1fr); width: min(560px, 100%, max(260px, calc((100dvh - 170px)))); padding: 6px;
   border-radius: 12px; background: #e8b46a; box-shadow: 0 7px 0 #a87530;
 }
 .point {
@@ -10,7 +10,8 @@
 }
 .point[aria-disabled='true'] { cursor: default; }
 .point::before { content: ''; position: absolute; inset: 7%; border-radius: 50%; }
-.point[aria-disabled='false']:hover::before { background: #17213c40; }
+@media (hover: hover) { .point[aria-disabled='false']:hover::before { background: #17213c40; } }
+.point[data-aim]::before { inset: -12%; z-index: 1; background: #17213c80; box-shadow: 0 0 0 3px var(--yellow); }
 .point[data-stone='black']::before { background: var(--ink); }
 .point[data-stone='white']::before { background: #fff; }
 .point[data-last]::after { content: ''; position: absolute; inset: 38%; border-radius: 50%; background: var(--red); }

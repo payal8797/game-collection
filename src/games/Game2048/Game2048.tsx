@@ -28,7 +28,7 @@ const Game2048 = () => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={!canMove(tiles)}>{status}</Status>
       <Stats items={[['Score', score], ['Best', best ?? 0]]} />
       <div className={styles.board} {...swipe}>
         <div className={styles.grid}>

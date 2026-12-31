@@ -58,7 +58,7 @@ const FallingBlocks = () => {
 
   return (
     <>
-      <Status>{over ? 'Stacked to the top!' : `Level ${level}`}</Status>
+      <Status over={over}>{over ? 'Stacked to the top!' : `Level ${level}`}</Status>
       <Stats items={[['Score', score], ['Lines', lines], ['Best', best ?? 0]]} />
       <div className={styles.table}>
         <div className={styles.board} data-over={over || undefined} role="img" aria-label="Falling blocks board">

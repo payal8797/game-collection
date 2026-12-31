@@ -59,9 +59,6 @@ const TypingRace = ({ setup, online }: GroupGameProps) => {
   const raceOver = over && started;
   if (raceOver !== stopped) setStopped(raceOver);
 
-  const onOverChange = online?.onOverChange;
-  useEffect(() => onOverChange?.(raceOver), [onOverChange, raceOver]);
-
   const typing = started && !complete && !timeUp;
   useEffect(() => {
     if (typing) box.current?.focus();
@@ -101,7 +98,7 @@ const TypingRace = ({ setup, online }: GroupGameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={raceOver || (complete && !online)}>{status}</Status>
       {solo && <Stats items={[['Words a minute', started ? speed(mine) : 0], ['Best', best ?? 'None']]} />}
 
       {!solo && (

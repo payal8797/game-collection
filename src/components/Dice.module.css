@@ -1,5 +1,5 @@
-.dice { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 20px; }
-.die { width: 64px; height: 64px; animation: tumble 0.35s ease-out; }
+.dice { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+.die { width: 56px; height: 56px; animation: tumble 0.35s ease-out; }
 @keyframes tumble { from { transform: rotate(-200deg) scale(0.6); } }
 .roll {
   min-width: 140px; min-height: 56px; border: 0; border-radius: 12px; background: var(--yellow); color: var(--ink);

@@ -1,7 +1,8 @@
 import { Button, TextField } from '@mui/material';
 import { useState, type FormEvent } from 'react';
 import { isDefaultName, playerName, YOU } from '../games/players';
-import { DIFFICULTIES, MODE_LABELS, type Difficulty, type GroupGameDefinition, type GroupSetup, type Mode } from '../games/types';
+import { DIFFICULTIES, MODE_HINTS, MODE_LABELS, type Difficulty, type GroupGameDefinition, type GroupSetup, type Mode } from '../games/types';
+import { loadName, saveName } from '../remembered';
 import Choice from './Choice';
 import styles from './SetupScreen.module.css';
 
@@ -15,11 +16,11 @@ interface GroupSetupScreenProps {
 /** Setup for games that more than two people can play. */
 const GroupSetupScreen = ({ game, initial, onStart }: GroupSetupScreenProps) => {
   const [mode, setMode] = useState<Mode>(initial?.mode ?? game.modes[0]);
-  const [count, setCount] = useState(Math.max(initial?.players.length ?? 0, 2));
+  const [count, setCount] = useState(initial?.mode === 'bot' || initial?.mode === 'local' ? initial.players.length : 2);
   const [names, setNames] = useState<string[]>(() =>
     Array.from({ length: game.seats.table }, (_, seat) => {
       const name = initial?.mode === 'local' || seat === 0 ? initial?.players[seat] : undefined;
-      return !name || isDefaultName(name) ? '' : name;
+      return (!name || isDefaultName(name) ? '' : name) || (seat === 0 ? loadName() : '');
     }),
   );
   const [difficulty, setDifficulty] = useState<Difficulty>(initial?.difficulty ?? 'Medium');
@@ -42,6 +43,7 @@ const GroupSetupScreen = ({ game, initial, onStart }: GroupSetupScreenProps) => 
     event.preventDefault();
     setBusy(true);
     setFailed(false);
+    if (mode === 'online') saveName(names[0].trim());
     try {
       await onStart({ mode, players: players(), first: 0, difficulty, options });
     } catch {
@@ -63,6 +65,7 @@ const GroupSetupScreen = ({ game, initial, onStart }: GroupSetupScreenProps) => 
 
   return (
     <form className={styles.card} onSubmit={start}>
+      <p className={styles.goal}>{game.rules.goal}</p>
       {game.modes.length > 1 && (
         <Choice
           label="How do you want to play?"
@@ -71,7 +74,9 @@ const GroupSetupScreen = ({ game, initial, onStart }: GroupSetupScreenProps) => 
           onChange={(value) => {
             setMode(value as Mode);
             setFailed(false);
+    if (mode === 'online') saveName(names[0].trim());
           }}
+          hint={MODE_HINTS[mode]}
         />
       )}
 
@@ -114,7 +119,7 @@ const GroupSetupScreen = ({ game, initial, onStart }: GroupSetupScreenProps) => 
         </p>
       )}
 
-      <Button type="submit" variant="contained" size="large" disabled={busy}>
+      <Button type="submit" variant="contained" size="large" disabled={busy} className={styles.start}>
         {!isOnline ? 'Start game' : busy ? 'Creating link…' : 'Get a link to share'}
       </Button>
     </form>

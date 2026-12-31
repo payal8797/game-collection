@@ -1,6 +1,7 @@
 import { StyledEngineProvider, ThemeProvider } from '@mui/material';
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes, useParams } from 'react-router-dom';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router-dom';
+import ErrorBoundary from './components/ErrorBoundary';
 import { findGame } from './games/registry';
 import GamePage from './pages/GamePage';
 import Home from './pages/Home';
@@ -27,17 +28,29 @@ const OnlineRoute = () => {
   );
 };
 
+/** Each game starts at the top. The home page goes back to where you were by itself. */
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => {
+    if (pathname !== '/') window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
 const App = () => (
   <StyledEngineProvider injectFirst>
     <ThemeProvider theme={theme}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/:slug" element={<GameRoute />} />
-          <Route path="/play/:slug/:code" element={<OnlineRoute />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <ErrorBoundary>
+        <BrowserRouter>
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/:slug" element={<GameRoute />} />
+            <Route path="/play/:slug/:code" element={<OnlineRoute />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </ErrorBoundary>
     </ThemeProvider>
   </StyledEngineProvider>
 );

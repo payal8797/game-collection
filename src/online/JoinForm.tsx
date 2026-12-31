@@ -1,5 +1,6 @@
 import { Button, TextField } from '@mui/material';
 import { useState, type FormEvent } from 'react';
+import { loadName, saveName } from '../remembered';
 import styles from './OnlinePage.module.css';
 
 interface JoinFormProps {
@@ -10,7 +11,7 @@ interface JoinFormProps {
 }
 
 const JoinForm = ({ host, title, onJoin }: JoinFormProps) => {
-  const [name, setName] = useState('');
+  const [name, setName] = useState(loadName);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -18,6 +19,7 @@ const JoinForm = ({ host, title, onJoin }: JoinFormProps) => {
     event.preventDefault();
     setBusy(true);
     setFailed(false);
+    saveName(name.trim());
     try {
       await onJoin(name.trim());
     } catch {

@@ -1,7 +1,7 @@
 .table { display: flex; justify-content: center; gap: 12px; width: 100%; }
 .board {
   /* Tall board, so it's sized to leave room for the header and controls. */
-  width: clamp(170px, calc((100dvh - 330px) / 2), 300px); display: grid; grid-template-columns: repeat(10, 1fr); gap: 1px;
+  width: clamp(170px, calc((100dvh - 300px) / 2), 300px); display: grid; grid-template-columns: repeat(10, 1fr); gap: 1px;
   padding: 6px; border-radius: 10px; background: var(--ink); align-self: flex-start;
 }
 .board .square { aspect-ratio: 1; border-radius: 3px; background: #ffffff12; }

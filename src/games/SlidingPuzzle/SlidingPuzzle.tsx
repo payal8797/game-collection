@@ -32,7 +32,7 @@ const SlidingPuzzle = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{solved ? `Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}!` : 'Put the numbers in order'}</Status>
+      <Status over={solved}>{solved ? `Solved in ${moves} ${moves === 1 ? 'move' : 'moves'}!` : 'Put the numbers in order'}</Status>
       <Stats items={[['Moves', moves], ['Best', best ?? 'None']]} />
       <div className={styles.board} data-solved={solved || undefined} style={{ '--size': size } as CSSProperties}>
         {tiles

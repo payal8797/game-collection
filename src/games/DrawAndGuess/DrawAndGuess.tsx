@@ -2,6 +2,7 @@ import { Button } from '@mui/material';
 import { useEffect, useState, type FormEvent } from 'react';
 import Players from '../../components/Players';
 import Status from '../../components/Status';
+import { useTurnAlert } from '../../useTurnAlert';
 import { newSeed } from '../random';
 import { doing, winText, YOU } from '../players';
 import type { GroupGameProps, TableEvent } from '../types';
@@ -32,8 +33,7 @@ const DrawAndGuess = ({ setup, online }: GroupGameProps) => {
   const over = drawer === null;
   if (over !== finished) setFinished(over);
 
-  const onOverChange = online?.onOverChange;
-  useEffect(() => onOverChange?.(over), [onOverChange, over]);
+  useTurnAlert(drawer !== null && online?.seat === drawer);
 
   const send = (kind: string, text: string, player = online?.seat ?? drawer ?? 0) => {
     if (online) online.sendEvent(kind, text);
@@ -60,7 +60,7 @@ const DrawAndGuess = ({ setup, online }: GroupGameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={over}>{status}</Status>
       <Players players={players} turn={drawer} details={scores} away={online?.away} />
       {word === null && recap}
       {drawer !== null &&

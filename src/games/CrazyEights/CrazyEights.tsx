@@ -44,7 +44,7 @@ const CrazyEights = ({ setup, online }: GroupGameProps) => {
 
   return (
     <>
-      <Status>{choosing ? 'Which suit comes next?' : statusText(state, setup.players)}</Status>
+      <Status over={winners !== null}>{choosing ? 'Which suit comes next?' : statusText(state, setup.players)}</Status>
       <Players
         players={setup.players}
         turn={turn}

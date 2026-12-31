@@ -10,7 +10,7 @@
 .pit { min-height: clamp(84px, 15vw, 128px); border-radius: 999px; cursor: default; }
 .store { border-radius: 999px; }
 .pit[data-playable] { cursor: pointer; box-shadow: 0 0 0 3px var(--yellow); }
-.pit[data-playable]:hover { background: #935720; }
+@media (hover: hover) { .pit[data-playable]:hover { background: #935720; } }
 .pit[data-last] { background: #5d330e; }
 .seeds { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 2px; max-width: 62px; }
 .seeds span { width: clamp(8px, 1.9vw, 14px); height: clamp(8px, 1.9vw, 14px); border-radius: 50%; }

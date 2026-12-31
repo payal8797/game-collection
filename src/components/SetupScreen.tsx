@@ -1,7 +1,8 @@
 import { Button, TextField } from '@mui/material';
 import { useState, type FormEvent } from 'react';
 import { BOT, isDefaultName, PLAYER_1, PLAYER_2, YOU } from '../games/players';
-import { DIFFICULTIES, MODE_LABELS, type Difficulty, type GameDefinition, type Mode, type Setup } from '../games/types';
+import { DIFFICULTIES, MODE_HINTS, MODE_LABELS, type Difficulty, type GameDefinition, type Mode, type Setup } from '../games/types';
+import { loadName, saveName } from '../remembered';
 import Choice from './Choice';
 import styles from './SetupScreen.module.css';
 
@@ -15,7 +16,7 @@ interface SetupScreenProps {
 const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
   const [mode, setMode] = useState<Mode>(initial?.mode ?? game.modes[0]);
   const [names, setNames] = useState(() =>
-    (initial?.players ?? ['', '']).map((name) => (isDefaultName(name) ? '' : name)),
+    (initial?.players ?? ['', '']).map((name, i) => (isDefaultName(name) ? '' : name) || (i === 0 ? loadName() : '')),
   );
   const [difficulty, setDifficulty] = useState<Difficulty>(initial?.difficulty ?? 'Medium');
   const [first, setFirst] = useState<0 | 1>(initial?.first ?? 0);
@@ -32,6 +33,7 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
     event.preventDefault();
     setBusy(true);
     setFailed(false);
+    if (mode === 'online') saveName(names[0].trim());
     const setup: Setup = {
       mode,
       players: vsBot ? [names[0].trim() || YOU, BOT] : [names[0].trim() || PLAYER_1, names[1].trim() || PLAYER_2],
@@ -49,6 +51,7 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
 
   return (
     <form className={styles.card} onSubmit={start}>
+      <p className={styles.goal}>{game.rules.goal}</p>
       {game.modes.length > 1 && (
         <Choice
           label="How do you want to play?"
@@ -57,7 +60,9 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
           onChange={(value) => {
             setMode(value as Mode);
             setFailed(false);
+    if (mode === 'online') saveName(names[0].trim());
           }}
+          hint={MODE_HINTS[mode]}
         />
       )}
 
@@ -124,7 +129,7 @@ const SetupScreen = ({ game, initial, onStart }: SetupScreenProps) => {
         </p>
       )}
 
-      <Button type="submit" variant="contained" size="large" disabled={busy}>
+      <Button type="submit" variant="contained" size="large" disabled={busy} className={styles.start}>
         {!isOnline ? 'Start game' : busy ? 'Creating link…' : 'Get a link to share'}
       </Button>
     </form>

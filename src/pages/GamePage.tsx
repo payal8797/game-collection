@@ -1,12 +1,16 @@
-import { Button } from '@mui/material';
-import { Suspense, useState, type ComponentType, type ReactNode } from 'react';
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
+import { Suspense, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import GameShell from '../components/GameShell';
+import HeaderButton from '../components/HeaderButton';
 import GroupSetupScreen from '../components/GroupSetupScreen';
 import SetupScreen from '../components/SetupScreen';
 import { PLAYER_1, PLAYER_2 } from '../games/players';
 import type { AnyGame, GroupSetup, Setup } from '../games/types';
 import { releaseFocus } from '../games/useKeys';
+import { RoundContext } from '../games/useRound';
+import { loadSetup, saveRecent, saveSetup } from '../remembered';
+import styles from './GamePage.module.css';
 
 const DEFAULT_SETUP: Setup = {
   mode: 'solo',
@@ -49,10 +53,62 @@ interface TableProps<AnySetup> {
 const Table = <AnySetup extends Setup | GroupSetup>({ game, Play, ready, renderSetup }: TableProps<AnySetup>) => {
   const navigate = useNavigate();
   const [setup, setSetup] = useState<AnySetup | null>(ready ?? null);
-  const [lastSetup, setLastSetup] = useState<AnySetup>();
+  const [lastSetup, setLastSetup] = useState<AnySetup | undefined>(() => loadSetup<AnySetup>(game));
+  const [leaving, setLeaving] = useState<'restart' | 'setup' | null>(null);
   const [round, setRound] = useState(0);
 
+  // Whether there's a game worth asking about before throwing it away.
+  const touched = useRef(false);
+  const over = useRef(false);
+
+  const restart = () => {
+    touched.current = false;
+    setLeaving(null);
+    setRound((current) => current + 1);
+  };
+  const changeSetup = () => {
+    touched.current = false;
+    setLeaving(null);
+    setSetup(null);
+  };
+  const askFirst = (action: 'restart' | 'setup') => {
+    if (touched.current && !over.current) setLeaving(action);
+    else if (action === 'restart') restart();
+    else changeSetup();
+  };
+
+  const playing = setup !== null;
+  useEffect(() => {
+    if (playing) saveRecent(game.slug);
+  }, [playing, game.slug]);
+
+  // Some games are played from the keyboard, without touching the board.
+  useEffect(() => {
+    if (!playing) return;
+    const handle = (event: KeyboardEvent) => {
+      const inGame = !(event.target instanceof Element && event.target.closest('header, [role="dialog"]'));
+      if (inGame && event.key !== 'Tab') touched.current = true;
+    };
+    window.addEventListener('keydown', handle);
+    return () => window.removeEventListener('keydown', handle);
+  }, [playing]);
+
+  const roundContext = useMemo(
+    () => ({
+      restart: () => {
+        touched.current = false;
+        setRound((current) => current + 1);
+      },
+      onOverChange: (next: boolean) => {
+        over.current = next;
+      },
+    }),
+    [],
+  );
+
   const start = async (next: AnySetup) => {
+    saveSetup(game, next);
+    setLastSetup(next);
     if (next.mode === 'online') {
       const { createRoom } = await import('../online/room');
       const code = await createRoom({
@@ -62,42 +118,58 @@ const Table = <AnySetup extends Setup | GroupSetup>({ game, Play, ready, renderS
         name: next.players[0],
         seats: game.seats?.online,
       });
+      saveRecent(game.slug);
       navigate(`/play/${game.slug}/${code}`);
       return;
     }
-    setLastSetup(next);
     setSetup(next);
   };
 
   const actions = setup && (
     <>
       {!ready && (
-        <Button color="inherit" onClick={() => setSetup(null)}>
-          Change setup
-        </Button>
+        <HeaderButton icon="setup" label="Change setup" onClick={() => askFirst('setup')} />
       )}
-      <Button
-        variant="contained"
-        color="secondary"
+      <HeaderButton
+        icon="restart"
+        label="Restart"
+        highlight
         onClick={(event) => {
           releaseFocus(event);
-          setRound(round + 1);
+          askFirst('restart');
         }}
-      >
-        Restart
-      </Button>
+      />
     </>
   );
 
   return (
-    <GameShell game={game} actions={actions}>
+    <GameShell game={game} actions={actions} paused={leaving !== null}>
       {setup ? (
         <Suspense fallback={<p>Setting up the table…</p>}>
-          <Play key={round} setup={setup} />
+          <RoundContext.Provider value={roundContext}>
+            <div
+              className={styles.table}
+              onPointerDownCapture={() => {
+                touched.current = true;
+              }}
+            >
+              <Play key={round} setup={setup} />
+            </div>
+          </RoundContext.Provider>
         </Suspense>
       ) : (
         renderSetup(lastSetup, start)
       )}
+      <Dialog open={leaving !== null} onClose={() => setLeaving(null)} aria-labelledby="leaving-title">
+        <DialogTitle id="leaving-title">{leaving === 'setup' ? 'Leave this game?' : 'Start over?'}</DialogTitle>
+        <DialogContent>You’ll lose the game you’re in the middle of.</DialogContent>
+        <DialogActions>
+          <Button onClick={() => setLeaving(null)}>Keep playing</Button>
+          <Button variant="contained" onClick={leaving === 'setup' ? changeSetup : restart}>
+            {leaving === 'setup' ? 'Change setup' : 'Start over'}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </GameShell>
   );
 };

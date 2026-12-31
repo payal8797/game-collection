@@ -1,4 +1,4 @@
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: min(460px, 100%); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: min(460px, 100%, max(260px, calc((100dvh - 180px) * 1.0))); }
 .card {
   aspect-ratio: 3 / 4; padding: 0; border: 5px solid #fff; border-radius: 10px; color: var(--ink);
   font-family: var(--display); font-size: clamp(2rem, 11vw, 3.4rem); line-height: 1;
@@ -7,7 +7,7 @@
   cursor: pointer;
   background: repeating-linear-gradient(45deg, var(--red) 0 8px, #d42f27 8px 16px);
 }
-.card[data-state='down']:hover { transform: translateY(-3px); }
+@media (hover: hover) { .card[data-state='down']:hover { transform: translateY(-3px); } }
 .card[data-state='up'] { background: #fff; animation: flip 0.2s; }
 .card[data-state='matched'] { background: var(--yellow); border-color: var(--yellow); }
 

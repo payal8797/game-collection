@@ -1,4 +1,4 @@
 .board {
-  display: block; width: min(440px, 100%, calc((100dvh - 290px) * 0.78)); min-width: 260px; border-radius: 12px;
+  display: block; width: min(440px, 100%, calc((100dvh - 246px) * 0.78)); min-width: 260px; border-radius: 12px;
   background: var(--ink); touch-action: none; user-select: none; cursor: none;
 }

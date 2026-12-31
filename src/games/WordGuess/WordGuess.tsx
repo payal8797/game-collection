@@ -83,7 +83,7 @@ const WordGuess = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={over && !daily}>{status}</Status>
       <div className={styles.board}>
         {Array.from({ length: MAX_GUESSES }, (_, row) => {
           const guess = guesses[row];
@@ -111,18 +111,14 @@ const WordGuess = ({ setup }: GameProps) => {
       </div>
 
       {over ? (
-        <div className={styles.end}>
-          {daily ? (
-            <>
-              <Button variant="contained" color="secondary" size="large" onClick={share}>
-                {copied ? 'Copied' : 'Copy result to share'}
-              </Button>
-              <p>A new word arrives at midnight. For more now, change the setup to a random word.</p>
-            </>
-          ) : (
-            <p>Press Restart for another word.</p>
-          )}
-        </div>
+        daily && (
+          <div className={styles.end}>
+            <Button variant="contained" color="secondary" size="large" onClick={share}>
+              {copied ? 'Copied' : 'Copy result to share'}
+            </Button>
+            <p>A new word arrives at midnight. For more now, change the setup to a random word.</p>
+          </div>
+        )
       ) : (
         <div className={styles.keyboard}>
           {KEY_ROWS.map((letters, index) => (

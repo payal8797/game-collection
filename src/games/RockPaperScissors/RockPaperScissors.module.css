@@ -11,6 +11,6 @@
   background: var(--felt-dark); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
 }
 .choices button span { font-size: 2.4rem; line-height: 1.2; }
-.choices button:not(:disabled):hover { border-color: #fff; }
+@media (hover: hover) { .choices button:not(:disabled):hover { border-color: #fff; } }
 .choices button:disabled { opacity: 0.55; cursor: default; }
 .choices button[aria-pressed='true'] { border-color: var(--yellow); opacity: 1; }

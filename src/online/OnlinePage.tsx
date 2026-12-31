@@ -1,9 +1,11 @@
-import { Button } from '@mui/material';
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import GameShell from '../components/GameShell';
 import { PLAYER_2, YOU } from '../games/players';
 import type { AnyGame, GameDefinition, Player, Setup } from '../games/types';
 import GroupRoom from './GroupRoom';
+import { RoundContext } from '../games/useRound';
+import { saveRecent } from '../remembered';
+import Connecting from './Connecting';
 import Invite from './Invite';
 import JoinForm from './JoinForm';
 import Message from './Message';
@@ -18,11 +20,12 @@ interface OnlinePageProps {
 
 const OnlinePage = ({ game, code }: OnlinePageProps) => {
   const state = useRoom(code);
+  useEffect(() => saveRecent(game.slug), [game.slug]);
 
   if (state.status === 'loading') {
     return (
       <GameShell game={game}>
-        <p>Connecting…</p>
+        <Connecting />
       </GameShell>
     );
   }
@@ -79,7 +82,6 @@ interface MatchProps {
 
 const Match = ({ game, code, room, seat, friend }: MatchProps) => {
   const { Play } = game;
-  const [over, setOver] = useState(false);
   const [failed, setFailed] = useState(false);
   const [optionsAtStart] = useState(room.options ?? {});
 
@@ -99,7 +101,9 @@ const Match = ({ game, code, room, seat, friend }: MatchProps) => {
     [seat, friendName, first, optionsAtStart],
   );
   const turns = useMemo(() => getTurns(room), [room]);
-  const onOverChange = useCallback((next: boolean) => setOver(next), []);
+
+  // If both players press "Play again" together, the second request is turned down. That's fine.
+  const roundContext = { restart: () => void startNextRound(code, room).catch(() => undefined) };
 
   const send = (action: Promise<void>) => {
     setFailed(false);
@@ -109,24 +113,15 @@ const Match = ({ game, code, room, seat, friend }: MatchProps) => {
   return (
     <GameShell game={game}>
       <Suspense fallback={<p>Setting up the table…</p>}>
-        <Play
-          key={room.round}
-          setup={setup}
-          online={{ id: `${code}-${room.round}`, seat, turns, onOverChange, send: (turn) => send(sendTurn(code, room, turn)) }}
-        />
+        <RoundContext.Provider value={roundContext}>
+          <Play
+            key={room.round}
+            setup={setup}
+            online={{ id: `${code}-${room.round}`, seat, turns, send: (turn) => send(sendTurn(code, room, turn)) }}
+          />
+        </RoundContext.Provider>
       </Suspense>
       <div className={styles.footer}>
-        {over && (
-          <Button
-            variant="contained"
-            color="secondary"
-            size="large"
-            // If both players press this together, the second request is turned down. That's fine.
-            onClick={() => startNextRound(code, room).catch(() => undefined)}
-          >
-            Play again
-          </Button>
-        )}
         <p role="status">
           {failed
             ? 'That move didn’t go through. Try again.'

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Difficulty, Online, Player, Setup, Turn } from './types';
+import { useTurnAlert } from '../useTurnAlert';
 import { useBotTurn } from './useBotTurn';
 
 /** A two-player game as plain functions. Every move is a single number, such as a square or column. */
@@ -42,8 +43,7 @@ export const useTurnGame = <State>(engine: Engine<State>, setup: Setup, online?:
     turns.length,
   );
 
-  const onOverChange = online?.onOverChange;
-  useEffect(() => onOverChange?.(over), [onOverChange, over]);
+  useTurnAlert(online !== undefined && turn === online.seat);
 
   /** Which player this device belongs to, or null when two people share it. */
   const seat = online ? online.seat : vsBot ? 0 : null;

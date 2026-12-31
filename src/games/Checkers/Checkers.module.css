@@ -1,5 +1,5 @@
 .board {
-  display: grid; grid-template-columns: repeat(8, 1fr); width: min(540px, 100%); border: 6px solid var(--ink);
+  display: grid; grid-template-columns: repeat(8, 1fr); width: min(540px, 100%, max(260px, calc((100dvh - 160px)))); border: 6px solid var(--ink);
   border-radius: 10px; overflow: hidden; background: var(--ink);
 }
 .light { aspect-ratio: 1; background: #f3ecd8; }

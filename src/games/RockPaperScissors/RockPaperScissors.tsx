@@ -49,7 +49,7 @@ const RockPaperScissors = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={over}>{status}</Status>
       <Scores players={setup.players} scores={scores} colors={COLORS} turn={null} />
       <div className={styles.table}>
         {hand(me)}

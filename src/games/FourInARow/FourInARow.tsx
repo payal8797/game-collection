@@ -20,7 +20,7 @@ const FourInARow = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <div className={styles.board}>
         {Array.from({ length: COLS }, (_, col) => {
           const discs = board.map((row) => row[col]);

@@ -1,4 +1,4 @@
-.board { position: relative; width: min(520px, 100%, calc(100vh - 330px)); min-width: min(300px, 100%); border: 5px solid var(--ink); border-radius: 10px; overflow: hidden; }
+.board { position: relative; width: min(520px, 100%, max(260px, calc((100dvh - 300px)))); border: 5px solid var(--ink); border-radius: 10px; overflow: hidden; }
 .board svg { display: block; width: 100%; }
 .piece {
   position: absolute; width: 5.2%; aspect-ratio: 1; padding: 0; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--ink), 0 2px 3px #0006;

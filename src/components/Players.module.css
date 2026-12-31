@@ -1,6 +1,6 @@
 .players {
   list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-  width: min(560px, 100%); margin: 0 0 20px; padding: 0;
+  width: min(560px, 100%); margin: 0 0 14px; padding: 0;
 }
 .players li {
   display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; padding: 6px 12px;

@@ -1,11 +1,17 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import App from './App';
 import { games } from './games/registry';
 
+// jsdom can't scroll. Newer browsers return a promise, which React must never receive.
+beforeAll(() => {
+  window.scrollTo = (() => Promise.resolve()) as unknown as typeof window.scrollTo;
+});
+
 afterEach(() => {
   cleanup();
+  localStorage.clear();
   vi.useRealTimers();
 });
 
@@ -16,13 +22,73 @@ const open = (path: string) => {
 
 const startGame = () => userEvent.click(screen.getByRole('button', { name: 'Start game' }));
 
-const pickLocal = () => userEvent.click(screen.getByRole('button', { name: 'Share one device' }));
+const pickLocal = () => userEvent.click(screen.getByRole('button', { name: 'Same device' }));
 
 test('home lists every game and filters them', async () => {
   open('/');
   expect(screen.getAllByRole('listitem')).toHaveLength(games.length);
   await userEvent.click(screen.getByRole('button', { name: 'Solo' }));
   expect(screen.getAllByRole('listitem')).toHaveLength(games.filter((g) => g.modes.includes('solo')).length);
+});
+
+test('home search finds games, and says so when there are none', async () => {
+  open('/');
+  await userEvent.click(screen.getByRole('button', { name: 'All' }));
+  const search = screen.getByRole('searchbox', { name: 'Search games' });
+  await userEvent.type(search, 'tictac');
+  expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  await userEvent.type(search, 'zzz');
+  expect(screen.getByRole('status')).toHaveTextContent('No games match.');
+  await userEvent.click(screen.getByRole('button', { name: 'Show all games' }));
+  expect(screen.getAllByRole('listitem')).toHaveLength(games.length);
+});
+
+test('asks before throwing away a game, but not before one has begun', async () => {
+  open('/tic-tac-toe');
+  await pickLocal();
+  await startGame();
+  const square = (await screen.findAllByRole('button', { name: /^Row/ }))[0];
+  await userEvent.click(screen.getByRole('button', { name: 'Restart' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+  await userEvent.click(screen.getAllByRole('button', { name: /^Row/ })[0]);
+  await userEvent.click(screen.getByRole('button', { name: 'Restart' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Keep playing' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(screen.getAllByRole('button', { name: /^Row/ })[0]).toHaveTextContent('X');
+  await userEvent.click(screen.getByRole('button', { name: 'Restart' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Start over' }));
+  await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(screen.getAllByRole('button', { name: /^Row/ })[0]).toHaveTextContent('');
+  expect(square).not.toBeInTheDocument();
+});
+
+test('remembers the setup and the games you played', async () => {
+  open('/ludo');
+  await userEvent.click(screen.getByRole('button', { name: '3' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Hard' }));
+  await startGame();
+  await screen.findByRole('button', { name: 'Roll' });
+  cleanup();
+
+  open('/ludo');
+  expect(screen.getByRole('button', { name: '3' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('button', { name: 'Hard' })).toHaveAttribute('aria-pressed', 'true');
+  cleanup();
+
+  open('/');
+  const recent = screen.getByRole('navigation', { name: 'Recently played' });
+  expect(within(recent).getByRole('link', { name: 'Ludo' })).toBeInTheDocument();
+});
+
+test('an old or broken saved setup is ignored', () => {
+  for (const saved of ['{', '7', '{"mode":"online2"}', '{"mode":"bot","players":["You","Bot"],"options":{"size":"9 × 99"}}']) {
+    localStorage.setItem('setup:dots-and-boxes', saved);
+    localStorage.setItem('recent-games', saved);
+    open('/dots-and-boxes');
+    expect(screen.getByRole('button', { name: 'Start game' })).toBeInTheDocument();
+    cleanup();
+  }
 });
 
 test('an unknown address says so', () => {
@@ -42,7 +108,7 @@ test('Tic Tac Toe uses the chosen names and mark, and restarts with them', async
   for (const index of [0, 3, 1, 4, 2]) await userEvent.click(squares()[index]);
   expect(screen.getByRole('status')).toHaveTextContent('Ana wins!');
 
-  await userEvent.click(screen.getByRole('button', { name: 'Restart' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Play again' }));
   expect(screen.getByRole('status')).toHaveTextContent('Ana’s turn (O)');
   expect(squares()[0]).toHaveTextContent('');
 });
@@ -113,7 +179,7 @@ test.each(games.map((game) => [game.title, game] as const))('%s opens and starts
   const start = screen.queryByRole('button', { name: 'Start game' });
   if (start) await userEvent.click(start);
   expect(await screen.findByRole('button', { name: 'Restart' })).toBeInTheDocument();
-  await screen.findByText(game.slug === 'hangman' ? /look away/ : /./, { selector: 'main p, main form p' });
+  await screen.findAllByText(game.slug === 'hangman' ? /look away/ : /./, { selector: 'main p, main form p' });
 });
 
 test('2048 moves with the arrow keys and remembers the best score', async () => {

@@ -15,11 +15,18 @@ export const theme = createTheme({
     button: { textTransform: 'none', fontWeight: 600, fontSize: '1rem' },
   },
   components: {
-    MuiButton: { defaultProps: { disableElevation: true } },
+    MuiButton: {
+      defaultProps: { disableElevation: true },
+      // The usual grey can't be seen on the green table.
+      styleOverrides: { colorInherit: { '&.Mui-disabled': { color: '#ffffff80', borderColor: '#ffffff40' } } },
+    },
     MuiToggleButton: {
       styleOverrides: {
         root: {
           color: '#17213c',
+          padding: '11px 4px',
+          lineHeight: 1.4,
+          fontSize: '0.9375rem',
           '&.Mui-selected, &.Mui-selected:hover': { backgroundColor: '#ffc531', color: '#17213c' },
         },
       },

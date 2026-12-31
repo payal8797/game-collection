@@ -6,10 +6,12 @@ interface ChoiceProps {
   value: string;
   choices: { value: string; label: string }[];
   onChange: (value: string) => void;
+  /** Explains the chosen answer. */
+  hint?: string;
 }
 
 /** A question with a row of answers. */
-const Choice = ({ label, value, choices, onChange }: ChoiceProps) => (
+const Choice = ({ label, value, choices, onChange, hint }: ChoiceProps) => (
   <div>
     <p className={styles.question}>{label}</p>
     <ToggleButtonGroup
@@ -27,6 +29,7 @@ const Choice = ({ label, value, choices, onChange }: ChoiceProps) => (
         </ToggleButton>
       ))}
     </ToggleButtonGroup>
+    {hint && <p className={styles.hint}>{hint}</p>}
   </div>
 );
 

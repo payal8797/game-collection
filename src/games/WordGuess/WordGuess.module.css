@@ -1,4 +1,4 @@
-.board { display: grid; gap: 6px; width: min(320px, 82vw, calc((100dvh - 390px) * 0.84)); min-width: 220px; }
+.board { display: grid; gap: 6px; width: min(320px, 82vw, calc((100dvh - 356px) * 0.84)); min-width: 220px; }
 .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 .tile {
   aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; border: 2px solid #ffffff66; color: #fff;
@@ -14,7 +14,7 @@
 .tile:nth-child(4) { animation-delay: 0.24s; }
 .tile:nth-child(5) { animation-delay: 0.32s; }
 
-.keyboard { display: grid; gap: 6px; width: min(500px, 100%); margin-top: 24px; }
+.keyboard { display: grid; gap: 6px; width: min(500px, 100%); margin-top: 16px; }
 .keyboard > div { display: flex; justify-content: center; gap: 5px; }
 .keyboard button {
   flex: 1; max-width: 46px; height: 52px; padding: 0; border: 0; border-radius: 7px; background: #fff; color: var(--ink);
@@ -23,7 +23,7 @@
 .keyboard .wide { flex: 1.7; max-width: 76px; font-size: 0.8rem; text-transform: none; }
 .keyboard [data-mark='absent'] { background: var(--ink); color: #ffffffa6; }
 
-.end { margin-top: 24px; text-align: center; }
+.end { margin-top: 16px; text-align: center; }
 .end p { max-width: 340px; line-height: 1.45; }
 
 @keyframes reveal { from { transform: scaleY(0); } }

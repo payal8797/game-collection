@@ -1,16 +1,16 @@
 .table { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; width: 100%; }
-.table section { width: min(440px, 100%); }
+.table section { width: min(440px, 100%, max(260px, calc((100dvh - 200px)))); }
 .table .own { width: min(300px, 78%); }
 .table h2 { margin-bottom: 10px; font-size: 1.15rem; overflow-wrap: anywhere; }
 .grid {
   display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; padding: 6px; border-radius: 10px; background: var(--ink);
 }
 .grid[data-active] { box-shadow: 0 0 0 3px var(--yellow); }
-.placing { width: min(440px, 100%); }
+.placing { width: min(440px, 100%, max(260px, calc((100dvh - 260px)))); }
 .cell { position: relative; display: block; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: #4aa8d8; }
 button.cell { cursor: pointer; }
 button.cell[aria-disabled='true'] { cursor: default; }
-button.cell[aria-disabled='false']:hover { background: #86cdf0; }
+@media (hover: hover) { button.cell[aria-disabled='false']:hover { background: #86cdf0; } }
 .cell[data-ship] { background: #dfe5ee; }
 .cell[data-selected] { background: var(--yellow); }
 .cell::after { content: ''; position: absolute; border-radius: 50%; }

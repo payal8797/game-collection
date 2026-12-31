@@ -39,7 +39,7 @@ const SnakesAndLadders = ({ setup, online }: GroupGameProps) => {
 
   return (
     <>
-      <Status>{sliding ? `${doing(setup.players[last.player], 'land')} on ${last.landed}…` : statusText(state, setup.players)}</Status>
+      <Status over={turn === null && !sliding}>{sliding ? `${doing(setup.players[last.player], 'land')} on ${last.landed}…` : statusText(state, setup.players)}</Status>
       <Players players={setup.players} turn={turn} details={positions} away={online?.away} />
       <div className={styles.board}>
         <Board />

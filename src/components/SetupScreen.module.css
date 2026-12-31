@@ -1,7 +1,12 @@
 .card {
-  width: min(420px, 100%); display: flex; flex-direction: column; gap: 24px; padding: 28px;
+  width: min(420px, 100%); display: flex; flex-direction: column; gap: 20px; padding: 24px;
   background: var(--card); color: var(--ink); border-radius: 12px; box-shadow: 0 7px 0 var(--felt-dark);
 }
+.goal { margin: 0; font-size: 1.1rem; line-height: 1.4; }
 .names { display: flex; flex-direction: column; gap: 16px; }
 .question { margin: 0 0 8px; font-weight: 500; }
+.hint { margin: 8px 0 0; color: #4d5670; font-size: 0.9375rem; line-height: 1.4; }
 .error { margin: 0; color: #b3160e; line-height: 1.4; }
+/* Stays in reach when the questions are taller than the screen. */
+.start { position: sticky; bottom: 12px; z-index: 1; min-height: 50px; }
+@media (max-width: 520px) { .card { gap: 16px; padding: 18px; } }

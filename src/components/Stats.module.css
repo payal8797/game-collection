@@ -1,4 +1,10 @@
-.stats { display: flex; gap: 10px; margin: 0 0 20px; }
+.stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 16px; }
 .stats div { min-width: 88px; padding: 8px 14px; border-radius: 10px; background: var(--felt-dark); text-align: center; }
 .stats dt { font-size: 0.875rem; }
 .stats dd { margin: 2px 0 0; font-family: var(--display); font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+/* One line each on phones, to leave more room for the board. */
+@media (max-width: 520px) {
+  .stats { gap: 6px; margin-bottom: 12px; }
+  .stats div { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 5px 11px; }
+  .stats dd { margin: 0; font-size: 1.15rem; }
+}

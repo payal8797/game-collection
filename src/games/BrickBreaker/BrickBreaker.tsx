@@ -70,7 +70,7 @@ const BrickBreaker = () => {
 
   return (
     <>
-      <Status>{message}</Status>
+      <Status over={status === 'lost'}>{message}</Status>
       <Stats items={[['Score', score], ['Balls', lives], ['Best', best ?? 0]]} />
       <svg
         className={styles.board}

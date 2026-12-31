@@ -64,72 +64,81 @@ const Sudoku = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
-      <Stats items={[['Time', formatTime(seconds)], ['Best', best === null ? 'None' : formatTime(best)]]} />
-      <div className={styles.grid} data-solved={solved || undefined}>
-        {grid.map((digit, index) => {
-          const clash = conflicts(grid, index);
-          const highlight =
-            index === selected
-              ? 'selected'
-              : digit && digit === grid[selected]
-                ? 'match'
-                : PEERS[selected].includes(index)
-                  ? 'peer'
-                  : undefined;
-          return (
-            <button
-              key={index}
-              type="button"
-              className={styles.square}
-              data-given={puzzle[index] !== 0 || undefined}
-              data-highlight={solved ? undefined : highlight}
-              data-clash={clash || undefined}
-              aria-pressed={index === selected}
-              aria-label={`Row ${Math.floor(index / 9) + 1}, column ${(index % 9) + 1}: ${digit || 'empty'}${
-                notes[index].length ? `, notes ${[...notes[index]].sort().join(' ')}` : ''
-              }${clash ? ', clashes' : ''}`}
-              onClick={() => setSelected(index)}
+      <Status over={solved}>{status}</Status>
+      <Stats
+        items={[
+          ['Time', formatTime(seconds)],
+          ['Best', best === null ? 'None' : formatTime(best)],
+        ]}
+      />
+      <div className={styles.table}>
+        <div className={styles.grid} data-solved={solved || undefined}>
+          {grid.map((digit, index) => {
+            const clash = conflicts(grid, index);
+            const highlight =
+              index === selected
+                ? 'selected'
+                : digit && digit === grid[selected]
+                  ? 'match'
+                  : PEERS[selected].includes(index)
+                    ? 'peer'
+                    : undefined;
+            return (
+              <button
+                key={index}
+                type="button"
+                className={styles.square}
+                data-given={puzzle[index] !== 0 || undefined}
+                data-highlight={solved ? undefined : highlight}
+                data-clash={clash || undefined}
+                aria-pressed={index === selected}
+                aria-label={`Row ${Math.floor(index / 9) + 1}, column ${(index % 9) + 1}: ${digit || 'empty'}${
+                  notes[index].length ? `, notes ${[...notes[index]].sort().join(' ')}` : ''
+                }${clash ? ', clashes' : ''}`}
+                onClick={() => setSelected(index)}
+              >
+                {digit ||
+                  (notes[index].length > 0 && (
+                    <span className={styles.notes}>
+                      {DIGITS.map((note) => (
+                        <span key={note}>{notes[index].includes(note) && note}</span>
+                      ))}
+                    </span>
+                  ))}
+              </button>
+            );
+          })}
+        </div>
+        <div className={styles.keys}>
+          <div className={styles.pad}>
+            {DIGITS.map((digit) => (
+              <button
+                key={digit}
+                type="button"
+                aria-label={`Enter ${digit}`}
+                // All nine of this number are on the board.
+                data-done={grid.filter((value) => value === digit).length >= 9 || undefined}
+                disabled={solved}
+                onClick={() => enter(digit)}
+              >
+                {digit}
+              </button>
+            ))}
+          </div>
+          <div className={styles.tools}>
+            <Button
+              variant={noting ? 'contained' : 'outlined'}
+              color={noting ? 'secondary' : 'inherit'}
+              aria-pressed={noting}
+              onClick={() => setNoting(!noting)}
             >
-              {digit ||
-                (notes[index].length > 0 && (
-                  <span className={styles.notes}>
-                    {DIGITS.map((note) => (
-                      <span key={note}>{notes[index].includes(note) && note}</span>
-                    ))}
-                  </span>
-                ))}
-            </button>
-          );
-        })}
-      </div>
-      <div className={styles.pad}>
-        {DIGITS.map((digit) => (
-          <button
-            key={digit}
-            type="button"
-            aria-label={`Enter ${digit}`}
-            // All nine of this number are on the board.
-            data-done={grid.filter((value) => value === digit).length >= 9 || undefined}
-            disabled={solved}
-            onClick={() => enter(digit)}
-          >
-            {digit}
-          </button>
-        ))}
-      </div>
-      <div className={styles.tools}>
-        <Button
-          variant={noting ? 'contained' : 'outlined'}
-          color={noting ? 'secondary' : 'inherit'}
-          aria-pressed={noting}
-          onClick={() => setNoting(!noting)}
-        >
-          {noting ? 'Notes on' : 'Notes off'}
-        </Button>
-        <Button variant="outlined" color="inherit" onClick={() => enter(0)}>
-          Erase
-        </Button>
+              {noting ? 'Notes on' : 'Notes off'}
+            </Button>
+            <Button variant="outlined" color="inherit" onClick={() => enter(0)}>
+              Erase
+            </Button>
+          </div>
+        </div>
       </div>
     </>
   );

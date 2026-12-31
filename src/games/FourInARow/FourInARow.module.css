@@ -1,5 +1,5 @@
 .board {
-  display: grid; grid-template-columns: repeat(7, 1fr); width: min(520px, 100%); padding: 8px;
+  display: grid; grid-template-columns: repeat(7, 1fr); width: min(520px, 100%, max(260px, calc((100dvh - 175px) * 1.16))); padding: 8px;
   background: var(--blue); border-radius: 14px; box-shadow: 0 8px 0 #1c47b5;
 }
 .column {
@@ -7,7 +7,7 @@
   background: transparent; cursor: pointer; overflow: hidden;
 }
 .column[aria-disabled='true'] { cursor: default; }
-.column[aria-disabled='false']:hover { background: #ffffff33; }
+@media (hover: hover) { .column[aria-disabled='false']:hover { background: #ffffff33; } }
 .hole { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--felt-dark); }
 .disc { display: block; width: 100%; height: 100%; border-radius: 50%; animation: drop 0.35s ease-in; }
 .disc[data-disc='Red'] { background: var(--red); }

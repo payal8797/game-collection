@@ -5,9 +5,17 @@ export type Mode = 'solo' | 'bot' | 'local' | 'online';
 
 export const MODE_LABELS: Record<Mode, string> = {
   solo: 'Solo',
-  bot: 'Against the bot',
-  local: 'Share one device',
-  online: 'Online with friends',
+  bot: 'Vs bot',
+  local: 'Same device',
+  online: 'Online',
+};
+
+/** Shown under the chosen mode when setting up a game. */
+export const MODE_HINTS: Record<Mode, string> = {
+  solo: 'Just you.',
+  bot: 'You against the computer.',
+  local: 'Take turns on this screen.',
+  online: 'You’ll get a link to send to friends. They don’t need an account.',
 };
 
 /** Index into `Setup.players`. */
@@ -41,7 +49,6 @@ export interface Online {
   seat: Player;
   turns: Turn[];
   send: (turn: Turn) => void;
-  onOverChange: (over: boolean) => void;
 }
 
 export interface SetupOption {
@@ -98,7 +105,6 @@ export interface GroupOnline {
   seed: number;
   /** Which players have left the page. */
   away: boolean[];
-  onOverChange: (over: boolean) => void;
   turns: GroupTurn[];
   send: (turn: GroupTurn) => void;
   events: TableEvent[];

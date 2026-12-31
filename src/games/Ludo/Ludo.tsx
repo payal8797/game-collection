@@ -43,7 +43,7 @@ const Ludo = ({ setup, online }: GroupGameProps) => {
 
   return (
     <>
-      <Status>{statusText(state, setup.players)}</Status>
+      <Status over={turn === null}>{statusText(state, setup.players)}</Status>
       <Players
         players={setup.players}
         turn={turn}

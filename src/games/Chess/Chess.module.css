@@ -1,5 +1,5 @@
 .board {
-  display: grid; grid-template-columns: repeat(8, 1fr); width: min(560px, 100%); border: 6px solid var(--ink);
+  display: grid; grid-template-columns: repeat(8, 1fr); width: min(560px, 100%, max(260px, calc((100dvh - 172px)))); border: 6px solid var(--ink);
   border-radius: 10px; overflow: hidden; background: var(--ink);
 }
 .square { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; background: #f3ecd8; cursor: pointer; }
@@ -28,4 +28,4 @@
 .promotion { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 18px; }
 .promotion span { width: 100%; text-align: center; }
 .promotion button { width: 60px; height: 60px; padding: 4px; border: 0; border-radius: 10px; background: #a9d3c2; cursor: pointer; }
-.promotion button:hover { background: var(--yellow); }
+@media (hover: hover) { .promotion button:hover { background: var(--yellow); } }

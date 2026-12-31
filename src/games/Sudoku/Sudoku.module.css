@@ -1,5 +1,5 @@
 .grid {
-  display: grid; grid-template-columns: repeat(9, 1fr); width: min(470px, 100%); border: 3px solid var(--ink);
+  display: grid; grid-template-columns: repeat(9, 1fr); width: 100%; border: 3px solid var(--ink);
   border-radius: 8px; overflow: hidden; background: #fff;
 }
 .square {
@@ -22,11 +22,18 @@
 .notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; padding: 2px; }
 .notes span { display: grid; place-items: center; font-size: clamp(0.5rem, 2.4vw, 0.75rem); color: #4d5670; }
 
-.pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; width: min(470px, 100%); margin-top: 16px; }
+.pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
 .pad button {
   min-width: 0; height: 50px; padding: 0; border: 0; border-radius: 8px; background: #fff; color: var(--ink);
   font-family: var(--display); font-size: 1.5rem; cursor: pointer; touch-action: manipulation;
 }
-.pad button:hover { background: #dcefe7; }
+@media (hover: hover) { .pad button:hover { background: #dcefe7; } }
 .pad button[data-done] { background: var(--felt-dark); color: #ffffff99; }
-.tools { display: flex; gap: 10px; margin-top: 14px; }
+.tools { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.table { display: grid; gap: 12px; width: min(470px, 100%); }
+/* Next to the grid when there's room, so nothing needs scrolling. */
+@media (min-width: 760px) {
+  .table { grid-template-columns: min(520px, max(300px, calc(100dvh - 248px))) 210px; align-items: center; gap: 28px; width: auto; }
+  .pad { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pad button { height: 62px; }
+}

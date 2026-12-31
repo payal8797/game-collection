@@ -1,4 +1,4 @@
-.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(420px, 100%); margin-bottom: 20px; }
+.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(420px, 100%); margin-bottom: 14px; }
 .player {
   display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 14px;
   border: 3px solid transparent; border-radius: 10px; background: var(--felt-dark);

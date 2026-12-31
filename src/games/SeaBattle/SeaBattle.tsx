@@ -81,7 +81,7 @@ const SeaBattle = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <div className={styles.table}>
         <section>
           <h2>{rivalName === YOU ? 'Enemy' : `${rivalName}’s`} waters</h2>

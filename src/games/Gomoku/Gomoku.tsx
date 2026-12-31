@@ -1,3 +1,4 @@
+import { useState, type MouseEvent } from 'react';
 import Status from '../../components/Status';
 import { turnText, winText } from '../players';
 import type { GameProps } from '../types';
@@ -11,17 +12,31 @@ const COLORS = ['black', 'white'];
 const Gomoku = ({ setup, online }: GameProps) => {
   const { state, turn, canPlay, play } = useTurnGame(engine, setup, online);
   const { stones, lastMove } = state;
+  // Squares are tiny on phones, so the first tap aims and the second one plays.
+  const [aim, setAim] = useState<number | null>(null);
+  const aiming = canPlay && aim !== null && stones[aim] === null;
+  const pick = (index: number, event: MouseEvent) => {
+    const touch = event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === 'touch';
+    if (touch && canPlay && stones[index] === null && index !== aim) {
+      setAim(index);
+      return;
+    }
+    setAim(null);
+    play(index);
+  };
   const line = lastMove === null ? null : winningLine(stones, lastMove);
 
   const status = line
     ? winText(setup.players[stones[line[0]]!])
     : turn === null
       ? 'It’s a draw!'
-      : `${turnText(setup.players[turn])} (${COLORS[turn]})`;
+      : aiming
+        ? 'Tap again to place it'
+        : `${turnText(setup.players[turn])} (${COLORS[turn]})`;
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <div className={styles.board}>
         {stones.map((stone, index) => (
           <button
@@ -35,7 +50,8 @@ const Gomoku = ({ setup, online }: GameProps) => {
               stone === null ? 'empty' : COLORS[stone]
             }`}
             aria-disabled={!canPlay || stone !== null}
-            onClick={() => play(index)}
+            data-aim={(aiming && index === aim) || undefined}
+            onClick={(event) => pick(index, event)}
           />
         ))}
       </div>

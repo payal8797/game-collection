@@ -1,9 +1,10 @@
 import { Button } from '@mui/material';
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import GameShell from '../components/GameShell';
 import Players from '../components/Players';
 import { playerName, YOU } from '../games/players';
 import { seedFrom } from '../games/random';
+import { RoundContext } from '../games/useRound';
 import type { GroupGameDefinition, GroupSetup } from '../games/types';
 import Invite from './Invite';
 import JoinForm from './JoinForm';
@@ -114,7 +115,6 @@ const Lobby = ({ game, code, room, seat }: SeatedProps) => {
 
 const Match = ({ game, code, room, seat, startedAt }: SeatedProps & { startedAt: number }) => {
   const { Play } = game;
-  const [over, setOver] = useState(false);
   const [failed, setFailed] = useState(false);
   const [optionsAtStart] = useState(room.options ?? {});
   const { round } = room;
@@ -136,7 +136,9 @@ const Match = ({ game, code, room, seat, startedAt }: SeatedProps & { startedAt:
   const away = seatedPlayers(room).map((player) => !player.online);
   const turns = useMemo(() => getGroupTurns(room), [room]);
   const events = useMemo(() => getEvents(room), [room]);
-  const onOverChange = useCallback((next: boolean) => setOver(next), []);
+
+  // If several people press "Play again" together, only the first request counts. That's fine.
+  const roundContext = { restart: () => void startNextGroupRound(code, room).catch(() => undefined) };
 
   const send = (action: Promise<void>) => {
     setFailed(false);
@@ -149,39 +151,29 @@ const Match = ({ game, code, room, seat, startedAt }: SeatedProps & { startedAt:
   return (
     <GameShell game={game}>
       <Suspense fallback={<p>Setting up the table…</p>}>
-        <Play
-          key={round}
-          setup={setup}
-          online={{
-            id: `${code}-${round}`,
-            seat,
-            // The server picks the creation time, so nobody can choose their own luck.
-            seed: seedFrom(`${code}-${round}-${room.createdAt}`),
-            away,
-            onOverChange,
-            turns,
-            send: (turn) => send(sendGroupTurn(code, room, turn)),
-            events,
-            sendEvent: (kind, text) => send(sendEvent(code, round, { player: seat, kind, text })),
-            progress: getProgress(room),
-            sendProgress: (typed) => send(sendProgress(code, round, seat, typed)),
-            startedAt,
-            now: serverNow,
-          }}
-        />
+        <RoundContext.Provider value={roundContext}>
+          <Play
+            key={round}
+            setup={setup}
+            online={{
+              id: `${code}-${round}`,
+              seat,
+              // The server picks the creation time, so nobody can choose their own luck.
+              seed: seedFrom(`${code}-${round}-${room.createdAt}`),
+              away,
+              turns,
+              send: (turn) => send(sendGroupTurn(code, room, turn)),
+              events,
+              sendEvent: (kind, text) => send(sendEvent(code, round, { player: seat, kind, text })),
+              progress: getProgress(room),
+              sendProgress: (typed) => send(sendProgress(code, round, seat, typed)),
+              startedAt,
+              now: serverNow,
+            }}
+          />
+        </RoundContext.Provider>
       </Suspense>
       <div className={styles.footer}>
-        {over && (
-          <Button
-            variant="contained"
-            color="secondary"
-            size="large"
-            // If several people press this together, only the first request counts. That's fine.
-            onClick={() => startNextGroupRound(code, room).catch(() => undefined)}
-          >
-            Play again
-          </Button>
-        )}
         <p role="status">
           {failed
             ? 'That didn’t go through. Try again.'

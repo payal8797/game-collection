@@ -1,5 +1,5 @@
 .pads {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(380px, 100%); aspect-ratio: 1; padding: 14px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(380px, 100%, max(260px, calc((100dvh - 360px)))); aspect-ratio: 1; padding: 14px;
   border-radius: 50%; background: var(--ink);
 }
 .pads button { border: 0; padding: 0; cursor: default; touch-action: manipulation; transition: filter 0.08s, transform 0.08s; }

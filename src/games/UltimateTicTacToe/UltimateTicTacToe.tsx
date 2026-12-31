@@ -21,7 +21,7 @@ const UltimateTicTacToe = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <div className={styles.board}>
         {boards.map((result, board) => (
           <div

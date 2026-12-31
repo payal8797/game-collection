@@ -54,7 +54,7 @@ const Hangman = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{solved ? `${guesser} wins!` : lost ? `${setter} wins!` : `${guesser}, guess a letter`}</Status>
+      <Status over={solved || lost}>{solved ? `${guesser} wins!` : lost ? `${setter} wins!` : `${guesser}, guess a letter`}</Status>
       <HangmanDrawing wrongGuesses={wrong} />
       <WordDisplay phrase={phrase} guesses={guesses} showAll={lost} />
       <Keyboard

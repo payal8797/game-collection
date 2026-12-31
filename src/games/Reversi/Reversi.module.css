@@ -1,5 +1,5 @@
 .board {
-  display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; width: min(520px, 100%); padding: 8px;
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; width: min(520px, 100%, max(260px, calc((100dvh - 235px)))); padding: 8px;
   border-radius: 12px; background: var(--ink);
 }
 .square { position: relative; aspect-ratio: 1; padding: 9%; border: 0; border-radius: 3px; background: #25b878; cursor: default; }
@@ -7,7 +7,7 @@
 .square[data-playable]::before {
   content: ''; position: absolute; inset: 36%; border-radius: 50%; background: #17213c73;
 }
-.square[data-playable]:hover { background: #57d69d; }
+@media (hover: hover) { .square[data-playable]:hover { background: #57d69d; } }
 .disc { display: block; width: 100%; height: 100%; border-radius: 50%; animation: turn 0.25s; }
 .disc[data-disc='black'] { background: var(--ink); }
 .disc[data-disc='white'] { background: #fff; }

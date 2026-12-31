@@ -45,7 +45,7 @@ const Minesweeper = ({ setup }: GameProps) => {
 
   return (
     <>
-      <Status>{message}</Status>
+      <Status over={over}>{message}</Status>
       <Stats
         items={[
           ['Mines left', field.mines - flagCount(field)],

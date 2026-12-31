@@ -50,7 +50,7 @@ const Checkers = ({ setup, online }: GameProps) => {
 
   return (
     <>
-      <Status>{status}</Status>
+      <Status over={turn === null}>{status}</Status>
       <div className={styles.board}>
         {squares.map((square) => {
           const row = square >> 3;

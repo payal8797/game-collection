@@ -1,4 +1,4 @@
-.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 1.5vw, 10px); width: min(540px, 100%); }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(5px, 1.5vw, 10px); width: min(540px, 100%, max(260px, calc((100dvh - 160px)))); }
 .small {
   position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: clamp(4px, 1.2vw, 8px);
   border-radius: 10px; background: var(--felt-dark);
@@ -9,7 +9,7 @@
   font-family: var(--display); font-size: clamp(1.1rem, 5.4vw, 1.9rem); line-height: 1;
 }
 .small button[aria-disabled='false'] { cursor: pointer; }
-.small button[aria-disabled='false']:hover { background: #dcefe7; }
+@media (hover: hover) { .small button[aria-disabled='false']:hover { background: #dcefe7; } }
 .small:not([data-open]) button { background: #cfe0d8; }
 .small button[data-mark='X'], .small[data-result='X'] .winner { color: #1f55e0; }
 .small button[data-mark='O'], .small[data-result='O'] .winner { color: #d42f27; }
