@@ -1,0 +1,9 @@
+.scores { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(420px, 100%); margin-bottom: 20px; }
+.player {
+  display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 14px;
+  border: 3px solid transparent; border-radius: 10px; background: var(--felt-dark);
+}
+.player[data-active] { border-color: var(--yellow); }
+.swatch { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff; }
+.name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.score { font-family: var(--display); font-size: 1.5rem; }

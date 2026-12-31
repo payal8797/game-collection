@@ -106,3 +106,21 @@ test.each([
   expect(await screen.findByText(/^Your turn/, {}, { timeout: 3000 })).toBeInTheDocument();
   expect(screen.getAllByRole('button', { name: botMove })).toHaveLength(1);
 });
+
+test.each(games.map((game) => [game.title, game] as const))('%s opens and starts', async (_, game) => {
+  open(`/${game.slug}`);
+  const start = screen.queryByRole('button', { name: 'Start game' });
+  if (start) await userEvent.click(start);
+  expect(await screen.findByRole('button', { name: 'Restart' })).toBeInTheDocument();
+  await screen.findByText(game.slug === 'hangman' ? /look away/ : /./, { selector: 'main p, main form p' });
+});
+
+test('2048 moves with the arrow keys and remembers the best score', async () => {
+  localStorage.setItem('best:2048', '500');
+  open('/2048');
+  expect(await screen.findByText('500')).toBeInTheDocument();
+  expect(screen.getAllByTestId('tile')).toHaveLength(2);
+  for (const key of ['ArrowLeft', 'ArrowDown', 'ArrowRight']) fireEvent.keyDown(document.body, { key });
+  expect(screen.getAllByTestId('tile').length).toBeGreaterThan(2);
+  localStorage.clear();
+});

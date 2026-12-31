@@ -1,0 +1,17 @@
+.board {
+  display: grid; grid-template-columns: repeat(13, 1fr); width: min(560px, 100%); padding: 6px;
+  border-radius: 12px; background: #e8b46a; box-shadow: 0 7px 0 #a87530;
+}
+.point {
+  position: relative; aspect-ratio: 1; padding: 0; border: 0; cursor: pointer;
+  background:
+    linear-gradient(#8a5c22, #8a5c22) center / 100% 1px no-repeat,
+    linear-gradient(#8a5c22, #8a5c22) center / 1px 100% no-repeat;
+}
+.point[aria-disabled='true'] { cursor: default; }
+.point::before { content: ''; position: absolute; inset: 7%; border-radius: 50%; }
+.point[aria-disabled='false']:hover::before { background: #17213c40; }
+.point[data-stone='black']::before { background: var(--ink); }
+.point[data-stone='white']::before { background: #fff; }
+.point[data-last]::after { content: ''; position: absolute; inset: 38%; border-radius: 50%; background: var(--red); }
+.point[data-winning]::before { box-shadow: 0 0 0 3px var(--red); }

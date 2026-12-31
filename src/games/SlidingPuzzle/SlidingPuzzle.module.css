@@ -1,0 +1,16 @@
+.board {
+  position: relative; width: min(400px, 100%); aspect-ratio: 1; border: 6px solid var(--felt-dark);
+  border-radius: 14px; background: var(--felt-dark);
+}
+.tile {
+  position: absolute; top: 0; left: 0; width: calc(100% / var(--size)); height: calc(100% / var(--size)); padding: 3px;
+  border: 0; border-radius: 12px; background: transparent; cursor: pointer; transition: transform 0.13s ease-out;
+  transform: translate(calc(var(--col) * 100%), calc(var(--row) * 100%));
+}
+.tile span {
+  display: grid; place-items: center; width: 100%; height: 100%; border-radius: 9px; background: #fff; color: var(--ink);
+  font-family: var(--display); font-size: clamp(1.9rem, 10vw, 3rem); line-height: 1;
+}
+.tile:hover span { background: #dcefe7; }
+.board[data-solved] .tile { cursor: default; }
+.board[data-solved] .tile span { background: var(--yellow); }

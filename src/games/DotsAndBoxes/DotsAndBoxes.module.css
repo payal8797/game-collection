@@ -1,0 +1,25 @@
+.board {
+  --track: 18px;
+  display: grid; width: min(440px, 100%); aspect-ratio: 1; padding: 14px; border-radius: 12px;
+  grid-template-columns: repeat(var(--size), var(--track) 1fr) var(--track);
+  grid-template-rows: repeat(var(--size), var(--track) 1fr) var(--track);
+  background: var(--card); box-shadow: 0 7px 0 var(--felt-dark);
+}
+.dot { margin: 2px; border-radius: 50%; background: var(--ink); }
+.box { border-radius: 4px; }
+.box[data-owner='0'] { background: #b9ceff; }
+.box[data-owner='1'] { background: #ffc3bf; }
+
+.horizontal, .vertical { position: relative; padding: 0; border: 0; background: transparent; cursor: pointer; }
+/* The visible line is thin; the area you can tap is wider. */
+.horizontal::before, .vertical::before { content: ''; position: absolute; border-radius: 4px; background: #e3e7ef; }
+.horizontal::before { inset: 5px 0; }
+.vertical::before { inset: 0 5px; }
+.horizontal::after, .vertical::after { content: ''; position: absolute; }
+.horizontal::after { inset: -9px 6px; }
+.vertical::after { inset: 6px -9px; }
+
+.horizontal[aria-disabled='false']:hover::before, .vertical[aria-disabled='false']:hover::before { background: #97a2ba; }
+.horizontal[aria-disabled='true'], .vertical[aria-disabled='true'] { cursor: default; }
+.board [data-owner='0']::before { background: var(--blue); }
+.board [data-owner='1']::before { background: var(--red); }

@@ -1,0 +1,23 @@
+.toggle { margin-bottom: 16px; min-height: 44px; }
+.toggle:disabled { visibility: hidden; }
+.field {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 2px;
+  width: min(calc(var(--cols) * 38px), 100%); touch-action: manipulation; user-select: none;
+}
+.cell {
+  display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 4px;
+  background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: clamp(0.85rem, 4vw, 1.15rem); line-height: 1;
+  cursor: pointer; -webkit-touch-callout: none;
+}
+.field:not([data-over]) .cell[data-look='hidden']:hover { background: #cfe9de; }
+.field[data-over] .cell { cursor: default; }
+.cell[data-look='clear'], .cell[data-look='nearby'] { background: #a9d3c2; }
+.cell[data-look='clear'] { cursor: default; }
+.cell svg { width: 78%; }
+.cell[data-hit] { background: var(--red); }
+
+.cell[data-nearby='1'] { color: #1a3fae; }
+.cell[data-nearby='2'] { color: #0a4a38; }
+.cell[data-nearby='3'] { color: #a01710; }
+.cell[data-nearby='4'] { color: #4b2a9e; }
+.cell[data-nearby='5'] { color: #7a2c00; }
