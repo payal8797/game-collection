@@ -1,0 +1,4 @@
+.status {
+  margin: 0 0 24px; font-family: var(--display); font-size: 1.6rem; line-height: 1.2;
+  text-align: center; overflow-wrap: anywhere;
+}

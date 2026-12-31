@@ -1,17 +1,25 @@
-# Getting Started with Create React App
+# Game Collection
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Browser games to play solo or with a friend: https://games-collection.netlify.app
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+Needs Node 24 (or 22.22.2+).
 
-### `npm start`
+```
+npm install
+npm start        # http://localhost:3000
+npm test
+npm run lint
+npm run build    # output goes to build/
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Add a game
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Create a folder in `src/games/` with:
+   - `logic.ts`: the rules as plain functions, with no React, so bots and online play can use them
+   - a component that takes `{ setup }` and draws the board
+   - `game.tsx`: title, cover, rules, supported modes and setup options
+2. Add it to the list in `src/games/registry.ts`.
 
-## Checkout here: https://games-collection.netlify.app
+The home page, address, setup screen, rules popup and Restart button come from that definition.
