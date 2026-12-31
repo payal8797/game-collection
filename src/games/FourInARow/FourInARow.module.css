@@ -1,0 +1,19 @@
+.board {
+  display: grid; grid-template-columns: repeat(7, 1fr); width: min(520px, 100%); padding: 8px;
+  background: var(--blue); border-radius: 14px; box-shadow: 0 8px 0 #1c47b5;
+}
+.column {
+  display: flex; flex-direction: column; gap: 8px; padding: 6px 4px; border: 0; border-radius: 8px;
+  background: transparent; cursor: pointer; overflow: hidden;
+}
+.column[aria-disabled='true'] { cursor: default; }
+.column[aria-disabled='false']:hover { background: #ffffff33; }
+.hole { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--felt-dark); }
+.disc { display: block; width: 100%; height: 100%; border-radius: 50%; animation: drop 0.35s ease-in; }
+.disc[data-disc='Red'] { background: var(--red); }
+.disc[data-disc='Yellow'] { background: var(--yellow); }
+.disc[data-winning] { box-shadow: inset 0 0 0 5px #fff; }
+
+@keyframes drop {
+  from { transform: translateY(calc(var(--fall) * -115%)); }
+}

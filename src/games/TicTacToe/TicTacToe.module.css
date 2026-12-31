@@ -1,0 +1,10 @@
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: min(360px, 100%); }
+.square {
+  aspect-ratio: 1; padding: 0; border: 0; border-radius: 10px; background: var(--card);
+  font-family: var(--display); font-size: clamp(3rem, 18vw, 5rem); line-height: 1; cursor: pointer;
+}
+.square[data-mark='X'] { color: var(--blue); }
+.square[data-mark='O'] { color: var(--red); }
+.square[aria-disabled='true'] { cursor: default; }
+.square[aria-disabled='false']:hover { background: #dcefe7; }
+.square.winning { background: var(--yellow); }

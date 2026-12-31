@@ -1,0 +1,6 @@
+.card {
+  width: min(420px, 100%); display: flex; flex-direction: column; gap: 24px; padding: 28px;
+  background: var(--card); color: var(--ink); border-radius: 12px; box-shadow: 0 7px 0 var(--felt-dark);
+}
+.names { display: flex; flex-direction: column; gap: 16px; }
+.question { margin: 0 0 8px; font-weight: 500; }
